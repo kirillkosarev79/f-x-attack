@@ -18,8 +18,8 @@ func math_to_world(pos:Vector2):
 		pos.x * cell_size + origin.x,
 		pos.y * -cell_size + origin.y
 	)
-func world_to_math(pos:Vector2):
+func world_to_math(pos: Vector2) -> Vector2:
 	return Vector2(
-		pos.x / cell_size - origin.x,
-		pos.y / -cell_size -origin.y
+		(pos.x - origin.x) / cell_size,
+		-(pos.y - origin.y) / cell_size
 	)

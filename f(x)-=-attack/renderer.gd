@@ -1,4 +1,4 @@
-extends Control
+extends Node2D
 @onready var MathProcessor = get_node("../MathProcessor")
 
 # Called when the node enters the scene tree for the first time.
