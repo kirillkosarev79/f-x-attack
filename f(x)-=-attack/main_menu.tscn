@@ -1,0 +1,102 @@
+[gd_scene load_steps=6 format=3 uid="uid://dflyeg1ovnjco"]
+
+[ext_resource type="FontFile" uid="uid://by1qvk8ki8k1f" path="res://lmmono9-regular.otf" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://d3pa1ejja0yff" path="res://levels_button.gd" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://bcxc4b1wr8nxr" path="res://infite_button.gd" id="3_jix8l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhts7"]
+bg_color = Color(0.112498425, 0.4207557, 0.7665391, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06t4h"]
+bg_color = Color(0.083327584, 0.35953557, 0.6669616, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1079.0
+
+[node name="LevelsButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 330.0
+offset_right = 598.0
+offset_bottom = 419.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Levels"
+script = ExtResource("2_fu7sn")
+
+[node name="InfiteButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 458.0
+offset_right = 595.0
+offset_bottom = 555.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Infinite"
+script = ExtResource("3_jix8l")
+
+[node name="SettingsButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 589.0
+offset_right = 601.0
+offset_bottom = 686.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 724.0
+offset_right = 599.0
+offset_bottom = 821.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_06t4h")
+text = "Quit"

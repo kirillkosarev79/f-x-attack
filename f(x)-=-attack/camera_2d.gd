@@ -1,10 +1,15 @@
 extends Camera2D
 
 @export var zoom_speed := 1.2
-@export var min_zoom := 1
+@export var min_zoom := 0.5
 @export var max_zoom := 30.0
+@export var max_x := 1920*2
+@export var min_x := -1920
+@export var max_y := 1080*2
+@export var min_y := -1080
 
 func _process(delta):
+	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		move_camera()
 
@@ -33,9 +38,15 @@ func zoom_at_mouse(factor):
 	
 func move_camera():
 	var mouse_world_bef = get_global_mouse_position()
-	
+
 	await get_tree().process_frame
-	
+
 	var mouse_world_aft = get_global_mouse_position()
-	
-	global_position += mouse_world_bef - mouse_world_aft
+	var movement = mouse_world_bef - mouse_world_aft
+
+	var new_position = global_position + movement
+
+	new_position.x = clamp(new_position.x, min_x, max_x)
+	new_position.y = clamp(new_position.y, min_y, max_y)
+
+	global_position = new_position

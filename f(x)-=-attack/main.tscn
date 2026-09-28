@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://bpkxjwfxtg33q"]
+[gd_scene load_steps=9 format=3 uid="uid://bpkxjwfxtg33q"]
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://bx3uadvtq1pw2" path="res://icon.svg" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://dirajap1gvcin" path="res://player.gd" id="4_272bh"]
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="5_7mycd"]
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="6_7mycd"]
@@ -33,8 +34,10 @@ script = ExtResource("1_1bvp3")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_left = -2623.0
+offset_top = -2239.0
+offset_right = 5393.0
+offset_bottom = 4102.0
 
 [node name="Grid" type="Node2D" parent="."]
 script = ExtResource("1_ig7tw")
@@ -43,6 +46,7 @@ script = ExtResource("1_ig7tw")
 position = Vector2(535.25, 342.25)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("4_7mycd")
+script = ExtResource("4_272bh")
 
 [node name="MathProcessor" type="Control" parent="."]
 anchors_preset = 0
@@ -71,10 +75,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
 layout_mode = 1
 anchors_preset = -1
 anchor_bottom = 0.040000003
-offset_left = 51.0
-offset_top = 12.0
-offset_right = 321.0
-offset_bottom = 56.72
+offset_left = 78.0
+offset_top = 14.0
+offset_right = 341.0
+offset_bottom = 62.92
+theme_override_font_sizes/font_size = 24
+text = "0"
 
 [node name="Label" type="Label" parent="UI/Container/Function1"]
 layout_mode = 0
@@ -83,7 +89,8 @@ offset_top = 25.0
 offset_right = 67.0
 offset_bottom = 72.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "f(x) ="
+theme_override_font_sizes/font_size = 24
+text = "f(x)="
 
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0

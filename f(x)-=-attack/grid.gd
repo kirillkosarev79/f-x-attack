@@ -16,52 +16,53 @@ func _process(delta: float) -> void:
 	
 	
 func _draw():
-	var viewport_size = get_viewport_rect().size
-	var zoom = camera.zoom
+	var background = get_node("../Background")
+	var bg_size: Vector2
+	var bg_pos: Vector2
 
-	var center = viewport_size / 2.0
-	var visible_size = viewport_size / zoom
+	if background is Sprite2D:
+		bg_size = background.texture.get_size() * background.scale
+		bg_pos = background.position - bg_size / 2.0
+	elif background is ColorRect or background is NinePatchRect or background is TextureRect:
+		bg_size = background.size
+		bg_pos = background.position
+	else:
+		push_warning("Background node type not handled in _draw()")
+		return
 
-	var cell_size = 40.0
-
-
-	var cells_x = int(ceil(visible_size.x / cell_size)) + 2
-	var cells_y = int(ceil(visible_size.y / cell_size)) + 2
-
-
-	for i in range(-cells_x, cells_x + 1):
-		var x = center.x + i * cell_size
-
-		draw_line(
-			Vector2(x, 0),
-			Vector2(x, viewport_size.y),
-			Color(0.3, 0.3, 0.3),
-			1.0
-		)
+	var origin = MathProcessor.math_to_world(Vector2(0,0))
 
 
-	for i in range(-cells_y, cells_y + 1):
-		var y = center.y + i * cell_size
+	var start_x = origin.x + floor((bg_pos.x - origin.x) / cell_size) * cell_size
+	var start_y = origin.y + floor((bg_pos.y - origin.y) / cell_size) * cell_size
 
-		draw_line(
-			Vector2(0, y),
-			Vector2(viewport_size.x, y),
-			Color(0.3, 0.3, 0.3),
-			1.0
-		)
+	var cells_x = int(ceil(bg_size.x / cell_size)) + 1
+	var cells_y = int(ceil(bg_size.y / cell_size)) + 1
+
+
+	for i in range(cells_x + 1):
+		var x = start_x + i * cell_size
+		if x < bg_pos.x or x > bg_pos.x + bg_size.x:
+			continue
+		draw_line(Vector2(x, bg_pos.y), Vector2(x, bg_pos.y + bg_size.y), Color(0.3, 0.3, 0.3), 1.0)
+
+
+	for i in range(cells_y + 1):
+		var y = start_y + i * cell_size
+		if y < bg_pos.y or y > bg_pos.y + bg_size.y:
+			continue
+		draw_line(Vector2(bg_pos.x, y), Vector2(bg_pos.x + bg_size.x, y), Color(0.3, 0.3, 0.3), 1.0)
 
 
 	draw_line(
-		Vector2(0, center.y),
-		Vector2(viewport_size.x, center.y),
+		Vector2(bg_pos.x, origin.y),
+		Vector2(bg_pos.x + bg_size.x, origin.y),
 		Color(0.0, 0.0, 0.0, 1.0),
 		3.0
 	)
-
-
 	draw_line(
-		Vector2(center.x, 0),
-		Vector2(center.x, viewport_size.y),
+		Vector2(origin.x, bg_pos.y),
+		Vector2(origin.x, bg_pos.y + bg_size.y),
 		Color(0.0, 0.0, 0.0, 1.0),
 		3.0
 	)
