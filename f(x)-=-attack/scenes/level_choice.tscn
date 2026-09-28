@@ -1,0 +1,191 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwqhq64757fwq"]
+
+[ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="1_nje8x"]
+[ext_resource type="Script" uid="uid://68cdp7pgv4mu" path="res://return.gd" id="2_r0nlt"]
+[ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="3_h85lv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bue33"]
+bg_color = Color(0.112498425, 0.4207557, 0.7665391, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1079.0
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 381.0
+offset_top = 378.0
+offset_right = 545.0
+offset_bottom = 523.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "1"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 378.0
+offset_right = 796.0
+offset_bottom = 523.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "2"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 871.0
+offset_top = 380.0
+offset_right = 1035.0
+offset_bottom = 525.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "3"
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1115.0
+offset_top = 380.0
+offset_right = 1279.0
+offset_bottom = 525.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "4"
+
+[node name="Button5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1354.0
+offset_top = 380.0
+offset_right = 1518.0
+offset_bottom = 525.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "5"
+
+[node name="Button6" type="Button" parent="."]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 654.0
+offset_right = 547.0
+offset_bottom = 799.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "6"
+
+[node name="Button7" type="Button" parent="."]
+layout_mode = 0
+offset_left = 634.0
+offset_top = 654.0
+offset_right = 798.0
+offset_bottom = 799.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "7"
+
+[node name="Button8" type="Button" parent="."]
+layout_mode = 0
+offset_left = 873.0
+offset_top = 656.0
+offset_right = 1037.0
+offset_bottom = 801.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "8"
+
+[node name="Button9" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1117.0
+offset_top = 656.0
+offset_right = 1281.0
+offset_bottom = 801.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "9"
+
+[node name="Button10" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1356.0
+offset_top = 656.0
+offset_right = 1520.0
+offset_bottom = 801.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "10"
+
+[node name="Return" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 44.0
+offset_right = 235.0
+offset_bottom = 165.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = SubResource("StyleBoxFlat_bue33")
+theme_override_styles/pressed = ExtResource("1_nje8x")
+theme_override_styles/hover = ExtResource("1_nje8x")
+text = "<--"
+script = ExtResource("2_r0nlt")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -298.0
+offset_top = 100.0
+offset_right = 298.0
+offset_bottom = 260.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("3_h85lv")
+text = "Levels"
+horizontal_alignment = 1
+vertical_alignment = 1

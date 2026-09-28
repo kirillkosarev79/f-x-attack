@@ -3,8 +3,8 @@ extends Camera2D
 @export var zoom_speed := 1.2
 @export var min_zoom := 0.5
 @export var max_zoom := 30.0
-@export var max_x := 1920*2
-@export var min_x := -1920
+@export var max_x := 1920*1.5
+@export var min_x := -600
 @export var max_y := 1080*2
 @export var min_y := -1080
 

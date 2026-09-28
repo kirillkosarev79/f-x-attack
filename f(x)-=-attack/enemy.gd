@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 		
 func new_position():
 	modulate = Color(0.737, 0.0, 0.107, 1.0)
+	get_parent().enemies_killed += 1
 	await get_tree().create_timer(1).timeout
 	position = MathProcessor.math_to_world(Vector2(randi_range(-20,20),randi_range(-20,20)))
 	modulate = Color.WHITE
