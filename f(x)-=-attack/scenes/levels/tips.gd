@@ -2,6 +2,7 @@ extends Control
 @onready var screen_label = $screen_label
 @onready var func_label = $function_label
 @onready var enemy_label = $enemy_label
+@onready var rule_label = $rule_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,9 +44,16 @@ func play_dialogue(lines):
 				while get_node("../../").enemies_killed == previous_kills:
 					await get_tree().process_frame
 				previous_kills = get_node("../../").enemies_killed
+			
 			screen_label.text = ""
 			screen_label.visible = false
-
+		elif args[0]=="rules":
+			for i in line:
+				await get_tree().create_timer(0.01).timeout
+				display_rule_line(rule_label.text+i)
+			await rule_label.get_node("Button").pressed
+			rule_label.text = ""
+			rule_label.visible = false
 func display_screen_line(line:String):
 	screen_label.get_node("Button").visible = true
 	screen_label.visible = true
@@ -57,3 +65,6 @@ func display_enemy_line(line:String,enemy:Node):
 	enemy_label.visible = true
 	enemy_label.position = enemy.position-Vector2(50,0)
 	enemy_label.text = line
+func display_rule_line(line:String):
+	rule_label.visible = true
+	rule_label.text = line

@@ -1,12 +1,10 @@
 extends Control
 @export var enemies_killed = 0
 @onready var rules = get_node("UI/Rules")
-var lines = {"":"screen",
-"In this game you're gonna have to write mathematical functions":"screen",
-"in order to beat enemies":"screen",
- "Let's try!":"screen",
-"Make a function that will hit the enemy, for example [color=yellow]f(x) = 2[/color]":"input 2",
-"Nicely done! Now try without help":"kill 4",
+var lines = {"Now let's introduce you to [color=green]rules[/color]":"screen",
+"On the right side of the screen, there are gonna be [color=green]rules[/color] displayed":"rules",
+"on this level, constant functions are forbidden":"rules",
+"Try hitting the enemy with a non-constant function":"kill 1",
 "Level complete! Continue to next level?":"screen next_level",
 }
 # Called when the node enters the scene tree for the first time.
@@ -20,4 +18,4 @@ func _process(delta: float) -> void:
 	pass
 	
 func next_level():
-	get_tree().change_scene_to_file("res://scenes/levels/level3.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/level1.tscn")
