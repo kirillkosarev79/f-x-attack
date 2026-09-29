@@ -3,6 +3,7 @@ extends Sprite2D
 @onready var MathProcessor = get_node("../MathProcessor")
 @onready var FunctionInput = get_node("../UI/Container/Function1/LineEdit")
 @onready var Renderer = get_node("../Renderer")
+@onready var rules = get_node("../UI/Rules")
 @export var alive = true
 
 var was_touching := false
@@ -24,6 +25,8 @@ func new_position():
 	modulate = Color.WHITE
 
 func is_touching_function() -> bool:
+	if not rules.check_rules_respected():
+		return false
 	var function: String = FunctionInput.text
 
 

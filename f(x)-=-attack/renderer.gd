@@ -37,7 +37,7 @@ func translate_function(function):
 	var final_function = []
 	var last_symbol = null
 	for i in function:
-		if i.is_valid_int() and last_symbol.is_valid_int():
+		if i.is_valid_int() and last_symbol != null and last_symbol.is_valid_int():
 			final_function[-1] += i
 		else:
 			final_function.append(i)
@@ -110,7 +110,7 @@ func draw_function(function):
 
 	var step = 0.05
 
-	for i in range(-400, 401):
+	for i in range(-400*5, 401*5):
 		var x = i * step
 		var y = test_function(expression, x)
 

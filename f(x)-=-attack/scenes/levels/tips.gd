@@ -2,6 +2,7 @@ extends Control
 @onready var screen_label = $screen_label
 @onready var func_label = $function_label
 @onready var enemy_label = $enemy_label
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -13,28 +14,32 @@ func _process(delta: float) -> void:
 
 func play_dialogue(lines):
 	for line in lines.keys():
-		if lines[line]=="screen":
+		var args = lines[line].split(" ", true)
+		if args[0]=="screen":
 			for i in line:
 				await get_tree().create_timer(0.01).timeout
 				display_screen_line(screen_label.text+i)
 			await screen_label.get_node("Button").pressed
 			screen_label.text = ""
 			screen_label.visible = false
-		elif lines[line]=="input 2":
+			if len(args)>1:
+				if args[1]=="next_level":
+					get_node("../../").next_level()
+		elif args[0]=="input":
 			for i in line:
 				await get_tree().create_timer(0.01).timeout
 				display_func_line(func_label.text+i)
 			var line_edit = get_node("../Container/Function1/LineEdit")
-			while line_edit.text != "2":
+			while line_edit.text != args[1]:
 				await line_edit.text_changed
 			func_label.text = ""
 			func_label.visible = false
-		elif lines[line]=="kill 4":
+		elif args[0]=="kill":
 			for i in line:
 				await get_tree().create_timer(0.01).timeout
 				display_screen_line(screen_label.text+i)
 			var previous_kills = get_node("../../").enemies_killed
-			while get_node("../../").enemies_killed != 4:
+			while get_node("../../").enemies_killed != int(args[1]):
 				while get_node("../../").enemies_killed == previous_kills:
 					await get_tree().process_frame
 				previous_kills = get_node("../../").enemies_killed
