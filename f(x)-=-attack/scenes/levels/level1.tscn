@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="5_u3awl"]
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="6_2ku1j"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="7_f31uk"]
-[ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://scenes/levels/tips.gd" id="8_nkeig"]
+[ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://tips.gd" id="8_nkeig"]
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="9_nfihu"]
 [ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="10_nkeig"]
 [ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="11_nfihu"]
@@ -181,6 +181,7 @@ offset_bottom = 40.0
 script = ExtResource("11_nfihu")
 
 [node name="Rule1" type="RichTextLabel" parent="UI/Rules"]
+visible = false
 layout_mode = 0
 offset_left = 1510.0
 offset_top = 59.0
