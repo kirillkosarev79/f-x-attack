@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://dj73d7448cd5x"]
+[gd_scene load_steps=16 format=3 uid="uid://dj73d7448cd5x"]
 
 [ext_resource type="Script" uid="uid://cm4bg84bqtx54" path="res://scenes/levels/level_1.gd" id="1_5ntmo"]
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_ejswk"]
 [ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="2_bbk5w"]
 [ext_resource type="Texture2D" uid="uid://bx3uadvtq1pw2" path="res://icon.svg" id="3_conm7"]
 [ext_resource type="Script" uid="uid://dirajap1gvcin" path="res://enemy.gd" id="4_d3jkd"]
+[ext_resource type="Script" uid="uid://o3bqgurksbt1" path="res://scenes/levels/enemy_manager.gd" id="4_lgguw"]
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="5_u3awl"]
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="6_2ku1j"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="7_f31uk"]
@@ -60,7 +61,13 @@ offset_bottom = 4102.0
 [node name="Grid" type="Node2D" parent="."]
 script = ExtResource("2_bbk5w")
 
-[node name="enemy" type="Sprite2D" parent="."]
+[node name="EnemyManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_lgguw")
+
+[node name="enemy" type="Sprite2D" parent="EnemyManager"]
 position = Vector2(535.25, 342.25)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_conm7")

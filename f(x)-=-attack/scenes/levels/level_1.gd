@@ -10,6 +10,7 @@ var lines = {"Hi! Welcome to f(x) = attack":"screen",
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$EnemyManager.place_enemy_at($"EnemyManager/enemy",Vector2(3,2))
 	$"UI/Tips".play_dialogue(lines)
 
 

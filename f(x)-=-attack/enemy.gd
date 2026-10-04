@@ -1,26 +1,18 @@
 extends Sprite2D
 
-@onready var MathProcessor = get_node("../MathProcessor")
-@onready var FunctionInput = get_node("../UI/Container/Function1/LineEdit")
-@onready var Renderer = get_node("../Renderer")
-@onready var rules = get_node("../UI/Rules")
+@onready var MathProcessor = get_node("../../MathProcessor")
+@onready var FunctionInput = get_node("../../UI/Container/Function1/LineEdit")
+@onready var Renderer = get_node("../../Renderer")
+@onready var rules = get_node("../../UI/Rules")
 @export var alive = true
 
 var was_touching := false
 
 func _process(delta: float) -> void:
-	var touching := is_touching_function()
-
-	if touching and not was_touching:
-		new_position()
-
-	was_touching = touching
+	pass
 		
 		
 func new_position():
-	modulate = Color(0.737, 0.0, 0.107, 1.0)
-	get_parent().enemies_killed += 1
-	await get_tree().create_timer(1).timeout
 	position = MathProcessor.math_to_world(Vector2(randi_range(-20,20),randi_range(-20,20)))
 	modulate = Color.WHITE
 

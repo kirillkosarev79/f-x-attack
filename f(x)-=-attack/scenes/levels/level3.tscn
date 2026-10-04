@@ -1,0 +1,239 @@
+[gd_scene load_steps=16 format=3 uid="uid://cdxgf7lcjilao"]
+
+[ext_resource type="Script" uid="uid://c2enfilkfta2c" path="res://scenes/levels/level_3.gd" id="1_wb0vq"]
+[ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="2_ah4rv"]
+[ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="3_522sc"]
+[ext_resource type="Texture2D" uid="uid://bx3uadvtq1pw2" path="res://icon.svg" id="4_a82vw"]
+[ext_resource type="Script" uid="uid://o3bqgurksbt1" path="res://scenes/levels/enemy_manager.gd" id="4_ah4rv"]
+[ext_resource type="Script" uid="uid://dirajap1gvcin" path="res://enemy.gd" id="5_t14x3"]
+[ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="6_ahaer"]
+[ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="7_wt4k6"]
+[ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://tips.gd" id="8_wo5bm"]
+[ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="9_edoqj"]
+[ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="10_022ip"]
+[ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="11_hl16f"]
+[ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="12_v6yyo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.83889705, 0.83889705, 0.8388969, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8i1lk"]
+bg_color = Color(0.74509805, 0.74509805, 0.74509805, 0.8117647)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0.80784315)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wb0vq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 539)
+script = ExtResource("2_ah4rv")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -2623.0
+offset_top = -2239.0
+offset_right = 5393.0
+offset_bottom = 4102.0
+
+[node name="Grid" type="Node2D" parent="."]
+script = ExtResource("3_522sc")
+
+[node name="EnemyManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_ah4rv")
+
+[node name="enemy" type="Sprite2D" parent="EnemyManager"]
+position = Vector2(535.25, 342.25)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_a82vw")
+script = ExtResource("5_t14x3")
+
+[node name="MathProcessor" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_ahaer")
+
+[node name="Renderer" type="Node2D" parent="."]
+script = ExtResource("7_wt4k6")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Container" type="Panel" parent="UI"]
+offset_right = 389.0
+offset_bottom = 268.0
+
+[node name="Function1" type="Panel" parent="UI/Container"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 31.0
+offset_right = 367.0
+offset_bottom = 108.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
+
+[node name="LineEdit" type="LineEdit" parent="UI/Container/Function1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.040000003
+offset_left = 78.0
+offset_top = 14.0
+offset_right = 341.0
+offset_bottom = 62.92
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="Label" type="Label" parent="UI/Container/Function1"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 25.0
+offset_right = 67.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "f(x)="
+
+[node name="Tips" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_wo5bm")
+
+[node name="function_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 394.0
+offset_top = 26.0
+offset_right = 661.0
+offset_bottom = 136.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("9_edoqj")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="screen_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 303.0
+offset_top = 670.0
+offset_right = 1639.0
+offset_bottom = 912.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 84
+theme_override_styles/normal = ExtResource("9_edoqj")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/Tips/screen_label"]
+visible = false
+layout_mode = 0
+offset_left = 1144.0
+offset_top = 174.0
+offset_right = 1320.0
+offset_bottom = 229.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("10_022ip")
+text = "-->"
+
+[node name="enemy_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 394.0
+offset_top = 26.0
+offset_right = 661.0
+offset_bottom = 136.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("9_edoqj")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rule_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 1226.0
+offset_top = 66.0
+offset_right = 1493.0
+offset_bottom = 176.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("9_edoqj")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/Tips/rule_label"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 2.0
+offset_right = 265.0
+offset_bottom = 43.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("10_022ip")
+text = "-->"
+
+[node name="Rules" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_hl16f")
+
+[node name="Rule1" type="RichTextLabel" parent="UI/Rules"]
+visible = false
+layout_mode = 0
+offset_left = 1510.0
+offset_top = 59.0
+offset_right = 1883.0
+offset_bottom = 187.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8i1lk")
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tooltip" type="Label" parent="."]
+layout_mode = 0
+offset_right = 121.0
+offset_bottom = 45.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+script = ExtResource("12_v6yyo")

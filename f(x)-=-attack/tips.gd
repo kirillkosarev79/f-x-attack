@@ -39,11 +39,11 @@ func play_dialogue(lines):
 			for i in line:
 				await get_tree().create_timer(0.01).timeout
 				display_screen_line(screen_label.text+i)
-			var previous_kills = get_node("../../").enemies_killed
-			while get_node("../../").enemies_killed != int(args[1]):
-				while get_node("../../").enemies_killed == previous_kills:
+			var previous_kills = get_node("../../EnemyManager").enemies_killed
+			while get_node("../../EnemyManager").enemies_killed != int(args[1]):
+				while get_node("../../EnemyManager").enemies_killed == previous_kills:
 					await get_tree().process_frame
-				previous_kills = get_node("../../").enemies_killed
+				previous_kills = get_node("../../EnemyManager").enemies_killed
 			
 			screen_label.text = ""
 			screen_label.visible = false
