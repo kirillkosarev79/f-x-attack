@@ -28,22 +28,11 @@ func is_touching_function() -> bool:
 	var expression = Renderer.clear_function(function)
 
 	var step := 0.05
-	var sprite_rect := get_rect()
 
 	for i in range(-400, 401):
 		var x := i * step
 		var y = Renderer.test_function(expression, x)
-
-		if is_nan(y) or is_inf(y):
-			continue
-
-		var world_point: Vector2 = MathProcessor.math_to_world(
-			Vector2(x, y)
-		)
-
-		var local_point: Vector2 = to_local(world_point)
-
-		if sprite_rect.has_point(local_point):
+		if Vector2(x,y)== MathProcessor.world_to_math(self.position):
 			return true
 
 	return false
