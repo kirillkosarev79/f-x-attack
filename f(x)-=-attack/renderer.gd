@@ -12,61 +12,62 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	draw_function(get_node("../UI/Container/Function1/LineEdit").text)
 
-func clear_function(function):
-	var final_function = ""
-	for i in function:
-		if i.is_valid_int():
-			final_function+=str(i)
-		elif i == "+":
-			final_function+=str(i)
-		elif i == "-":
-			final_function+=str(i)
-		elif i == "*":
-			final_function+=str(i)
-		elif i == "/":
-			final_function+=str(i)
-		elif i == "(" or i == ")":
-			final_function+=str(i)
-		elif i == "x":
-			final_function+=str(i)
-		elif i == "^":
-			final_function+=str(i)
+func clear_function(function: String) -> String:
+	var final_function := ""
+	var i := 0
+	while i < function.length():
+		if function.substr(i, 3) == "cos":
+			final_function += "cos"
+			i += 3
+			continue
+		elif function.substr(i, 3) == "sin":
+			final_function += "sin"
+			i += 3
+			continue
+		elif function.substr(i, 3) == "tan":
+			final_function += "tan"
+			i += 3
+			continue
+		var current := function[i]
+		if (
+			current.is_valid_int()
+			or current == "+"
+			or current == "-"
+			or current == "*"
+			or current == "/"
+			or current == "("
+			or current == ")"
+			or current == "x"
+			or current == "^"
+			or current == "."
+		):
+			final_function += current
+		i += 1
 	return final_function
 			
-func translate_function(function):
-	var final_function = []
-	var last_symbol = null
-	for i in function:
-		if i.is_valid_int() and last_symbol != null and last_symbol.is_valid_int():
-			final_function[-1] += i
-		else:
-			final_function.append(i)
-		last_symbol = i
-	for i in range(len(final_function)):
-		if final_function[i].is_valid_int():final_function[i] = str(final_function[i])
-	return final_function
 
 func test_function(function: String, x_value: float) -> float:
-	var expression = function.replace(" ", "")
-	
+	var expression := function.replace(" ", "")
 	expression = expression.replace("^", "**")
-	
+
+	# Replace cos(x) with its calculated value.
+	expression = expression.replace("cos(x)", str(cos(x_value)))
+	expression = expression.replace("sin(x)", str(sin(x_value)))
+	expression = expression.replace("tan(x)", str(tan(x_value)))
+
 	var converted := ""
-	
+
 	for i in range(expression.length()):
-		var current = expression[i]
-		
+		var current := expression[i]
+
 		if i > 0:
-			var previous = expression[i - 1]
-			
+			var previous := expression[i - 1]
 
 			if (previous.is_valid_int() or previous == ".") and current == "x":
 				converted += "*"
-			
 
 			elif previous == "x" and (current.is_valid_int() or current == "."):
 				converted += "*"
-			
 
 			elif current == "(" and (
 				previous.is_valid_int()
@@ -75,7 +76,6 @@ func test_function(function: String, x_value: float) -> float:
 				or previous == ")"
 			):
 				converted += "*"
-			
 
 			elif previous == ")" and (
 				current.is_valid_int()
@@ -83,25 +83,21 @@ func test_function(function: String, x_value: float) -> float:
 				or current == "x"
 			):
 				converted += "*"
-		
-		converted += current
-	
-	expression = converted
-	
 
-	var expr = Expression.new()
-	var error = expr.parse(expression, ["x"])
-	
+		converted += current
+
+	var expr := Expression.new()
+	var error := expr.parse(converted, ["x"])
+
 	if error != OK:
 		return 0.0
-	
+
 	var result = expr.execute([x_value])
-	
+
 	if expr.has_execute_failed():
 		return 0.0
-	
-	return float(result)
 
+	return float(result)
 		
 
 func draw_function(function):

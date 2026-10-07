@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cdxgf7lcjilao"]
+[gd_scene load_steps=17 format=3 uid="uid://cdxgf7lcjilao"]
 
 [ext_resource type="Script" uid="uid://c2enfilkfta2c" path="res://scenes/levels/level_3.gd" id="1_wb0vq"]
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="2_ah4rv"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="6_ahaer"]
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="7_wt4k6"]
 [ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://tips.gd" id="8_wo5bm"]
+[ext_resource type="Script" uid="uid://cwjgy7imnrdj2" path="res://scenes/levels/line_edit.gd" id="9_522sc"]
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="9_edoqj"]
 [ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="10_022ip"]
 [ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="11_hl16f"]
@@ -106,6 +107,7 @@ offset_right = 341.0
 offset_bottom = 62.92
 theme_override_font_sizes/font_size = 24
 text = "0"
+script = ExtResource("9_522sc")
 
 [node name="Label" type="Label" parent="UI/Container/Function1"]
 layout_mode = 0
@@ -116,6 +118,31 @@ offset_bottom = 72.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "f(x)="
+
+[node name="cosine" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 130.0
+offset_right = 99.0
+offset_bottom = 198.0
+text = "cos"
+
+[node name="tangent" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 132.0
+offset_right = 206.0
+offset_bottom = 200.0
+text = "tan"
+
+[node name="sine" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 133.0
+offset_right = 307.0
+offset_bottom = 201.0
+text = "sin
+"
 
 [node name="Tips" type="Control" parent="UI"]
 layout_mode = 3
@@ -237,3 +264,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 script = ExtResource("12_v6yyo")
+
+[connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
+[connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]
+[connection signal="pressed" from="UI/Container/sine" to="UI/Container/Function1/LineEdit" method="sine_pressed"]
