@@ -1,0 +1,314 @@
+[gd_scene load_steps=11 format=3 uid="uid://c8r1y2yp3kwcv"]
+
+[ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="1_tescy"]
+[ext_resource type="Script" uid="uid://dnpgdyw3xtdhh" path="res://tree.gd" id="2_fyske"]
+[ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="2_yrvwd"]
+[ext_resource type="Texture2D" uid="uid://c4d8qle7d311u" path="res://documentation/constant_function.png" id="4_4p8mm"]
+[ext_resource type="Texture2D" uid="uid://cplphklvd46hi" path="res://documentation/linear_doc.png" id="5_lulyd"]
+[ext_resource type="Texture2D" uid="uid://d4fya1a1f8tk0" path="res://documentation/quadratic_doc_1.webp" id="6_ihrvb"]
+[ext_resource type="Texture2D" uid="uid://ngdch2n3myq6" path="res://documentation/quadratic_doc_3.png" id="7_7oktk"]
+[ext_resource type="Texture2D" uid="uid://dwfa6ihhbomq3" path="res://documentation/quadratic_doc_2.png" id="8_inryy"]
+[ext_resource type="Texture2D" uid="uid://bere3q8apffnn" path="res://documentation/closeicon.jpg" id="9_56yex"]
+[ext_resource type="Script" uid="uid://dnldkkxyle8wm" path="res://closebutton.gd" id="10_oynvu"]
+
+[node name="Documentation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1079.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 665.0
+offset_top = 29.0
+offset_right = 1264.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 86
+theme_override_styles/normal = ExtResource("1_tescy")
+text = "Documentation"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 191.0
+offset_right = 436.0
+offset_bottom = 1080.0
+
+[node name="Tree" type="Tree" parent="HSplitContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/panel = ExtResource("1_tescy")
+theme_override_styles/selected = ExtResource("2_yrvwd")
+hide_root = true
+script = ExtResource("2_fyske")
+
+[node name="Constants_doc" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Constants_doc"]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 195.0
+offset_right = 1417.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Constant functions"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Constants_doc"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 298.0
+offset_right = 1812.0
+offset_bottom = 852.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+text = "A constant function is a function whose (output) value is the same for every input value.
+
+In simple words, a constant function's output will always be the same no matter what.
+
+For example, the function f(x) = 3 will always output 3 no matter the value of x.
+"
+
+[node name="TextureRect" type="TextureRect" parent="Constants_doc"]
+layout_mode = 0
+offset_left = 1066.0
+offset_top = 657.0
+offset_right = 1463.0
+offset_bottom = 993.0
+texture = ExtResource("4_4p8mm")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Constants_doc"]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 736.0
+offset_right = 1045.0
+offset_bottom = 1020.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+text = "The graph of the constant function f(x) = c is a horizontal line in the plane that passes through the point (0, c)."
+
+[node name="Label2" type="RichTextLabel" parent="Constants_doc"]
+layout_mode = 0
+offset_left = 1491.0
+offset_top = 813.0
+offset_right = 1792.0
+offset_bottom = 923.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+text = "Example of a constant function"
+
+[node name="Linears_doc" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Linears_doc"]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 195.0
+offset_right = 1417.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Linear functions"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Linears_doc"]
+layout_mode = 0
+offset_left = 569.0
+offset_top = 283.0
+offset_right = 1827.0
+offset_bottom = 837.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "A linear function is a function whose graph is a non-vertical line in the plane.
+
+The algebraic equation for a linear function is f(x) = [color=green]a[/color]x+[color=purple]b[/color]
+[color=green]a[/color] is the [color=green]slope[/color], it dictates how steep the line is and in which direction it goes:
+	If [color=green]a[/color] > 0, the function increases (slopes upward from left to right).
+	If [color=green]a[/color] < 0, the function decreases (slopes downward from left to right).
+	If [color=green]a[/color] = 0, the function is constant (forms a flat, horizontal line).
+
+
+
+"
+
+[node name="TextureRect" type="TextureRect" parent="Linears_doc"]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 689.0
+offset_right = 1504.0
+offset_bottom = 1038.0
+texture = ExtResource("5_lulyd")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Linears_doc"]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 765.0
+offset_right = 1018.0
+offset_bottom = 1069.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[color=purple]b[/color] is the y-intercept. This is the exact point where the line crosses the vertical y-axis"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Linears_doc"]
+layout_mode = 0
+offset_left = 1496.0
+offset_top = 811.0
+offset_right = 1975.0
+offset_bottom = 1115.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Example of the linear funtion f(x) = 3x+2"
+
+[node name="Parabolas_doc1" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Parabolas_doc1"]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 195.0
+offset_right = 1538.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Quadratic functions"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Parabolas_doc1"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 298.0
+offset_right = 1812.0
+offset_bottom = 659.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "A quadratic function  is a function of the form:
+[b]f(x) = ax^2+bx=c[/b] where a ≠ 0
+
+The graph of a quadratic function is a  plane curve which is mirror-symmetrical and is approximately U-shaped, called a parabola."
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Parabolas_doc1"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 550.0
+offset_right = 1314.0
+offset_bottom = 834.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "If [b]a[/b] > 0, the parabola opens upwards.
+If [b]a[/b] < 0, the parabola opens downwards."
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Parabolas_doc1"]
+layout_mode = 0
+offset_left = 1177.0
+offset_top = 778.0
+offset_right = 2235.0
+offset_bottom = 1183.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "Example of a parabola
+
+"
+
+[node name="TextureRect2" type="TextureRect" parent="Parabolas_doc1"]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 652.0
+offset_right = 1208.0
+offset_bottom = 1078.0
+texture = ExtResource("6_ihrvb")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Parabolas_doc2" type="Control" parent="."]
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Parabolas_doc2"]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 195.0
+offset_right = 1538.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Quadratic functions"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Parabolas_doc2"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 298.0
+offset_right = 1812.0
+offset_bottom = 849.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "The coefficients b and a together control the location of the axis of symmetry of the parabola which is at
+
+The coefficient c controls the height of the parabola; more specifically, it is the height of the parabola where it intercepts the y-axis.
+
+The vertex of a parabola is the place where it turns; hence, it is also called the turning point.
+
+The vertex, (h, k), of the parabola in standard form is:"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Parabolas_doc2"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 550.0
+offset_right = 1314.0
+offset_bottom = 834.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+
+[node name="TextureRect2" type="TextureRect" parent="Parabolas_doc2"]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 817.0
+offset_right = 1351.0
+offset_bottom = 972.0
+texture = ExtResource("7_7oktk")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="Parabolas_doc2"]
+layout_mode = 0
+offset_left = 1217.0
+offset_top = 332.0
+offset_right = 1298.0
+offset_bottom = 401.0
+texture = ExtResource("8_inryy")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1786.0
+offset_top = 10.0
+offset_right = 1900.0
+offset_bottom = 125.0
+icon = ExtResource("9_56yex")
+expand_icon = true
+script = ExtResource("10_oynvu")

@@ -19,3 +19,4 @@ func _process(delta: float) -> void:
 	
 func next_level():
 	get_tree().change_scene_to_file("res://scenes/levels/level5.tscn")
+	

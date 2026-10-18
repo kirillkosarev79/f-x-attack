@@ -7,8 +7,11 @@ extends Camera2D
 @export var min_x := -600
 @export var max_y := 1080*2
 @export var min_y := -1080
+var start_zoom = self.zoom
+var start_pos = self.global_position
 
 func _process(delta):
+	
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		move_camera()
@@ -21,7 +24,7 @@ func _unhandled_input(event):
 
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoom_at_mouse(1/zoom_speed)
-		
+	
 
 func zoom_at_mouse(factor):
 	var mouse_pos = get_viewport().get_mouse_position()
@@ -50,3 +53,11 @@ func move_camera():
 	new_position.y = clamp(new_position.y, min_y, max_y)
 
 	global_position = new_position
+	
+func reset():
+	self.zoom = start_zoom
+	self.global_position = start_pos
+	
+func _input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_SPACE):
+		reset()
