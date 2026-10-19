@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c8r1y2yp3kwcv"]
+[gd_scene load_steps=14 format=3 uid="uid://c8r1y2yp3kwcv"]
 
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="1_tescy"]
 [ext_resource type="Script" uid="uid://dnpgdyw3xtdhh" path="res://tree.gd" id="2_fyske"]
@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://ngdch2n3myq6" path="res://documentation/quadratic_doc_3.png" id="7_7oktk"]
 [ext_resource type="Texture2D" uid="uid://dwfa6ihhbomq3" path="res://documentation/quadratic_doc_2.png" id="8_inryy"]
 [ext_resource type="Texture2D" uid="uid://bere3q8apffnn" path="res://documentation/closeicon.jpg" id="9_56yex"]
+[ext_resource type="Texture2D" uid="uid://bjiqajkpd876e" path="res://documentation/gameplay_doc.png" id="9_oynvu"]
+[ext_resource type="Texture2D" uid="uid://b4y0hy1i6cqjj" path="res://documentation/gameplay_doc_2.png" id="10_8qqus"]
 [ext_resource type="Script" uid="uid://dnldkkxyle8wm" path="res://closebutton.gd" id="10_oynvu"]
+[ext_resource type="Texture2D" uid="uid://d3hs7ju8vvso5" path="res://documentation/rules_doc.png" id="11_krrnd"]
 
 [node name="Documentation" type="Control"]
 layout_mode = 3
@@ -244,6 +247,7 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="Parabolas_doc2" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 
 [node name="Label" type="Label" parent="Parabolas_doc2"]
@@ -302,6 +306,135 @@ offset_top = 332.0
 offset_right = 1298.0
 offset_bottom = 401.0
 texture = ExtResource("8_inryy")
+
+[node name="Basics_doc" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 204.0
+offset_right = 1709.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Basics"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 298.0
+offset_right = 1812.0
+offset_bottom = 849.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "In f(x) = attack you have to kill enemies using real mathematical functions you write yourself!
+
+To kill an enemy, first find one on the graph. Enemies are symbolised with red dots:"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 972.0
+offset_top = 535.0
+offset_right = 1683.0
+offset_bottom = 819.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "Use the tooltip to find out where the enemy is located by pointing your cursor at it."
+
+[node name="TextureRect" type="TextureRect" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 521.0
+offset_right = 891.0
+offset_bottom = 798.0
+texture = ExtResource("9_oynvu")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 818.0
+offset_right = 1206.0
+offset_bottom = 1042.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+text = "Then use the input line on the top left of the screen to write your function that will pass through the enemy on the graph"
+
+[node name="TextureRect2" type="TextureRect" parent="Basics_doc"]
+layout_mode = 0
+offset_left = 1322.0
+offset_top = 844.0
+offset_right = 1794.0
+offset_bottom = 959.0
+texture = ExtResource("10_8qqus")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Rules_doc" type="Control" parent="."]
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Rules_doc"]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 204.0
+offset_right = 1709.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Rules"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Rules_doc"]
+layout_mode = 0
+offset_left = 597.0
+offset_top = 298.0
+offset_right = 1806.0
+offset_bottom = 849.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "On certain levels, there are gonna be rules displayed on the top right of the screen:
+
+
+
+
+
+
+
+Rules are here to make your life harder and the game more fun! 
+
+"
+
+[node name="TextureRect" type="TextureRect" parent="Rules_doc"]
+layout_mode = 0
+offset_left = 879.0
+offset_top = 417.0
+offset_right = 1451.0
+offset_bottom = 671.0
+texture = ExtResource("11_krrnd")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Rules_doc"]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 775.0
+offset_right = 1779.0
+offset_bottom = 999.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+text = "For example this rule means that your function cannot be a constant. When the rule is respected, it turns green, and is grey otherwise.
+
+If you don't understand what the rule means, try reading the documentation about different functions"
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0

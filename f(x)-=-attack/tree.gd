@@ -4,7 +4,9 @@ extends Tree
 	"Constants":root.get_node("Constants_doc"),
 	"Linear functions": root.get_node("Linears_doc"),
 	"Quadratic\n functions:\n Part1": root.get_node("Parabolas_doc1"),
-	"Quadratic\n functions:\n Part2": root.get_node("Parabolas_doc2"),}
+	"Quadratic\n functions:\n Part2": root.get_node("Parabolas_doc2"),
+	"Basics": root.get_node("Basics_doc"),
+	"Rules": root.get_node("Rules_doc")}
 
 # Called when the node enters the scene tree for the first time.
 @onready var tree: Tree = self
@@ -33,7 +35,14 @@ func _ready():
 	var gameplay = tree.create_item(root)
 	gameplay.set_text(0, "Gameplay")
 	
+	var basics = tree.create_item(gameplay)
+	basics.set_text(0,"Basics")
+	
+	var rules = tree.create_item(gameplay)
+	rules.set_text(0,"Rules")
+	
 	functions.collapsed = true
+	gameplay.collapsed = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

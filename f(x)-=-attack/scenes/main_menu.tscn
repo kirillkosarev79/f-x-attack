@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://dflyeg1ovnjco"]
+[gd_scene load_steps=8 format=3 uid="uid://dflyeg1ovnjco"]
 
 [ext_resource type="FontFile" uid="uid://by1qvk8ki8k1f" path="res://lmmono9-regular.otf" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://d3pa1ejja0yff" path="res://levels_button.gd" id="2_fu7sn"]
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="2_glbon"]
 [ext_resource type="Script" uid="uid://bcxc4b1wr8nxr" path="res://infite_button.gd" id="3_jix8l"]
 [ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="3_nlkkf"]
+[ext_resource type="Script" uid="uid://b2vswtklewc4n" path="res://scenes/documentation_button.gd" id="6_oa1go"]
+[ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="7_oa1go"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -21,10 +23,10 @@ offset_bottom = 1079.0
 
 [node name="LevelsButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 31.0
+offset_left = 28.0
 offset_top = 330.0
-offset_right = 598.0
-offset_bottom = 419.0
+offset_right = 595.0
+offset_bottom = 427.0
 focus_mode = 0
 theme_override_fonts/font = ExtResource("1_06t4h")
 theme_override_font_sizes/font_size = 64
@@ -63,12 +65,27 @@ theme_override_styles/pressed = ExtResource("3_nlkkf")
 theme_override_styles/hover = ExtResource("3_nlkkf")
 text = "Settings"
 
+[node name="DocumentationButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 718.0
+offset_right = 601.0
+offset_bottom = 815.0
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("2_glbon")
+theme_override_styles/pressed = ExtResource("3_nlkkf")
+theme_override_styles/hover = ExtResource("3_nlkkf")
+text = "Documentation"
+script = ExtResource("6_oa1go")
+
 [node name="QuitButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 32.0
-offset_top = 724.0
+offset_top = 848.0
 offset_right = 599.0
-offset_bottom = 821.0
+offset_bottom = 945.0
 focus_mode = 0
 theme_override_fonts/font = ExtResource("1_06t4h")
 theme_override_font_sizes/font_size = 64
@@ -76,3 +93,9 @@ theme_override_styles/normal = ExtResource("2_glbon")
 theme_override_styles/pressed = ExtResource("3_nlkkf")
 theme_override_styles/hover = ExtResource("3_nlkkf")
 text = "Quit"
+
+[node name="Documentation" parent="." instance=ExtResource("7_oa1go")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="DocumentationButton" to="DocumentationButton" method="_pressed"]
