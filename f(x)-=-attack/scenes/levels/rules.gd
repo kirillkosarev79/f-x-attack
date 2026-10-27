@@ -12,6 +12,8 @@ func _process(delta: float) -> void:
 	for i in range(len(active_rules)):
 		var label = get_child(i)
 		var rule = active_rules[i]
+		if not rule:
+			return
 		label.visible = true
 		label.text = desciptions[rule]
 		if check_rule_respected(rule):

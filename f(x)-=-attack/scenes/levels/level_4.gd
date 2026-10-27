@@ -3,7 +3,7 @@ extends Control
 var lines = {"Try killing these enemies using a [color=green]parabola[/color]":"kill 2",
 "Level complete! Continue to next level?":"screen next_level",
 }
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	rules.active_rules.append("constants")
 	$EnemyManager.enemy_amount = 2

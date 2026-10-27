@@ -21,7 +21,10 @@ func _process(delta: float) -> void:
 		death_animation()
 		await get_tree().create_timer(2).timeout
 		stop_death_animation()
-		place_enemies()
+		if not get_node_or_null("../Inf_mode_set"):
+			place_enemies()
+		else:
+			get_parent().next_inf_lvl()
 		already_touched = false
 		enemies_killed += get_child_count()
 	
@@ -46,3 +49,13 @@ func death_animation():
 func stop_death_animation():
 	for i in get_children():
 		i.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		
+func create_enemies():
+	for i in get_children():
+		if not i.name == "enemy":
+			i.queue_free()
+	for i in range(enemy_amount):
+		if i == 0:
+			continue
+		var new_enemy =$enemy.duplicate()
+		add_child(new_enemy)

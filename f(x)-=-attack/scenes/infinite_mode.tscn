@@ -1,12 +1,22 @@
-[gd_scene load_steps=9 format=3 uid="uid://bpkxjwfxtg33q"]
+[gd_scene load_steps=23 format=3 uid="uid://bpkxjwfxtg33q"]
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_0ghpn"]
+[ext_resource type="Script" uid="uid://s5kxdr2ck2e1" path="res://scenes/infinite_mode.gd" id="1_2w1g1"]
 [ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="2_p7hfe"]
-[ext_resource type="Texture2D" uid="uid://bx3uadvtq1pw2" path="res://icon.svg" id="3_gwcei"]
+[ext_resource type="Script" uid="uid://o3bqgurksbt1" path="res://scenes/levels/enemy_manager.gd" id="4_1uuw6"]
 [ext_resource type="Script" uid="uid://dirajap1gvcin" path="res://enemy.gd" id="4_mfsoq"]
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="5_qjqqy"]
+[ext_resource type="Texture2D" uid="uid://d2ne78hkkuu2w" path="res://documentation/Red_dot.svg.webp" id="5_ujjcf"]
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="6_uqnpm"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="7_in5un"]
+[ext_resource type="Script" uid="uid://cwjgy7imnrdj2" path="res://scenes/levels/line_edit.gd" id="9_h8rka"]
+[ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://tips.gd" id="10_jb2m3"]
+[ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="11_cn5hu"]
+[ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="12_n60p1"]
+[ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="13_pjtj3"]
+[ext_resource type="Texture2D" uid="uid://d2g7lnxfdi2gq" path="res://documentation/doc_icon.png" id="14_g4m5h"]
+[ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_jwli2"]
+[ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_bq0rs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.83889705, 0.83889705, 0.8388969, 1)
@@ -20,13 +30,53 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8i1lk"]
+bg_color = Color(0.74509805, 0.74509805, 0.74509805, 0.8117647)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0.80784315)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2w1g1"]
+bg_color = Color(0.6475901, 0.21384704, 0.14537567, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ujjcf"]
+bg_color = Color(0.7442785, 0.7367987, 0.10718847, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uuw6"]
+bg_color = Color(0.3372549, 0.3372549, 0.3372549, 0.5019608)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [node name="Control" type="Control"]
+process_mode = 4
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_2w1g1")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(960, 539)
@@ -42,10 +92,16 @@ offset_bottom = 4102.0
 [node name="Grid" type="Node2D" parent="."]
 script = ExtResource("2_p7hfe")
 
-[node name="enemy" type="Sprite2D" parent="."]
-position = Vector2(535.25, 342.25)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_gwcei")
+[node name="EnemyManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_1uuw6")
+
+[node name="enemy" type="Sprite2D" parent="EnemyManager"]
+position = Vector2(176.8125, 783.8125)
+scale = Vector2(0.007910164, 0.007194026)
+texture = ExtResource("5_ujjcf")
 script = ExtResource("4_mfsoq")
 
 [node name="MathProcessor" type="Control" parent="."]
@@ -81,6 +137,7 @@ offset_right = 341.0
 offset_bottom = 62.92
 theme_override_font_sizes/font_size = 24
 text = "0"
+script = ExtResource("9_h8rka")
 
 [node name="Label" type="Label" parent="UI/Container/Function1"]
 layout_mode = 0
@@ -92,11 +149,261 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "f(x)="
 
+[node name="cosine" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 130.0
+offset_right = 99.0
+offset_bottom = 198.0
+text = "cos"
+
+[node name="tangent" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 132.0
+offset_right = 206.0
+offset_bottom = 200.0
+text = "tan"
+
+[node name="sine" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 133.0
+offset_right = 307.0
+offset_bottom = 201.0
+text = "sin
+"
+
+[node name="Tips" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_jb2m3")
+
+[node name="function_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 394.0
+offset_top = 26.0
+offset_right = 661.0
+offset_bottom = 136.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("11_cn5hu")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="screen_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 303.0
+offset_top = 670.0
+offset_right = 1639.0
+offset_bottom = 912.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 84
+theme_override_styles/normal = ExtResource("11_cn5hu")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/Tips/screen_label"]
+visible = false
+layout_mode = 0
+offset_left = 1144.0
+offset_top = 174.0
+offset_right = 1320.0
+offset_bottom = 229.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("12_n60p1")
+text = "-->"
+
+[node name="enemy_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 394.0
+offset_top = 26.0
+offset_right = 661.0
+offset_bottom = 136.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("11_cn5hu")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rule_label" type="RichTextLabel" parent="UI/Tips"]
+visible = false
+layout_mode = 0
+offset_left = 1226.0
+offset_top = 66.0
+offset_right = 1493.0
+offset_bottom = 176.0
+focus_mode = 0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = ExtResource("11_cn5hu")
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/Tips/rule_label"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 2.0
+offset_right = 265.0
+offset_bottom = 43.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("12_n60p1")
+text = "-->"
+
+[node name="Rules" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("13_pjtj3")
+
+[node name="Rule1" type="RichTextLabel" parent="UI/Rules"]
+visible = false
+layout_mode = 0
+offset_left = 1510.0
+offset_top = 59.0
+offset_right = 1883.0
+offset_bottom = 187.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_8i1lk")
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DocButton" type="Button" parent="UI"]
+offset_left = 1866.0
+offset_top = 7.0
+offset_right = 1910.0
+offset_bottom = 53.0
+icon = ExtResource("14_g4m5h")
+expand_icon = true
+script = ExtResource("15_jwli2")
+
+[node name="Label" type="Label" parent="UI"]
+offset_left = 9.0
+offset_top = 998.0
+offset_right = 624.0
+offset_bottom = 1074.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "SPACE to return to the origin"
+
+[node name="GiveUpButton" type="Button" parent="UI"]
+offset_left = 1490.0
+offset_top = 907.0
+offset_right = 1886.0
+offset_bottom = 1055.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_2w1g1")
+text = "Give up?"
+
+[node name="Score" type="Label" parent="UI"]
+offset_left = 399.0
+offset_top = 11.0
+offset_right = 724.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ujjcf")
+text = "Score:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0
-offset_right = 121.0
-offset_bottom = 45.0
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 123.0
+offset_bottom = 40.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
 script = ExtResource("7_in5un")
+
+[node name="Documentation" parent="." instance=ExtResource("17_bq0rs")]
+visible = false
+layout_mode = 1
+
+[node name="Inf_mode_set" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="Inf_mode_set"]
+offset_right = 1917.0
+offset_bottom = 1073.0
+color = Color(0.2815462, 0.6255498, 0.16104618, 1)
+
+[node name="Label" type="Label" parent="Inf_mode_set"]
+offset_left = 51.0
+offset_top = 23.0
+offset_right = 697.0
+offset_bottom = 278.0
+theme_override_font_sizes/font_size = 96
+text = "Infinite Mode
+"
+horizontal_alignment = 1
+
+[node name="Functions" type="Label" parent="Inf_mode_set"]
+offset_left = 150.0
+offset_top = 165.0
+offset_right = 556.0
+offset_bottom = 281.0
+theme_override_font_sizes/font_size = 86
+text = "Function types"
+
+[node name="Constants" type="CheckBox" parent="Inf_mode_set/Functions"]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 168.0
+offset_right = 399.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 64
+text = "Constants"
+
+[node name="Linear" type="CheckBox" parent="Inf_mode_set/Functions"]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 287.0
+offset_right = 399.0
+offset_bottom = 387.0
+theme_override_font_sizes/font_size = 64
+text = "Linear Functions"
+
+[node name="Quadratic" type="CheckBox" parent="Inf_mode_set/Functions"]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 406.0
+offset_right = 534.0
+offset_bottom = 506.0
+theme_override_font_sizes/font_size = 64
+text = "Quadratic Functions"
+
+[node name="Start" type="Button" parent="Inf_mode_set"]
+offset_left = 1557.0
+offset_top = 876.0
+offset_right = 1873.0
+offset_bottom = 1045.0
+theme_override_font_sizes/font_size = 68
+theme_override_styles/normal = SubResource("StyleBoxFlat_1uuw6")
+text = "Start>"
+
+[connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
+[connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]
+[connection signal="pressed" from="UI/Container/sine" to="UI/Container/Function1/LineEdit" method="sine_pressed"]
+[connection signal="pressed" from="UI/DocButton" to="UI/DocButton" method="_pressed"]
+[connection signal="pressed" from="Inf_mode_set/Start" to="." method="start_pressed"]
