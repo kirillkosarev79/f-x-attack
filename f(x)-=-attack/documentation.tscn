@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c8r1y2yp3kwcv"]
+[gd_scene load_steps=15 format=3 uid="uid://c8r1y2yp3kwcv"]
 
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="1_tescy"]
 [ext_resource type="Script" uid="uid://dnpgdyw3xtdhh" path="res://tree.gd" id="2_fyske"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b4y0hy1i6cqjj" path="res://documentation/gameplay_doc_2.png" id="10_8qqus"]
 [ext_resource type="Script" uid="uid://dnldkkxyle8wm" path="res://closebutton.gd" id="10_oynvu"]
 [ext_resource type="Texture2D" uid="uid://d3hs7ju8vvso5" path="res://documentation/rules_doc.png" id="11_krrnd"]
+[ext_resource type="Texture2D" uid="uid://dr111d1mdvw8" path="res://documentation/Red_dot.png" id="12_5ajj8"]
 
 [node name="Documentation" type="Control"]
 layout_mode = 3
@@ -379,6 +380,7 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="Rules_doc" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 
 [node name="Label" type="Label" parent="Rules_doc"]
@@ -435,6 +437,48 @@ theme_override_font_sizes/bold_font_size = 32
 text = "For example this rule means that your function cannot be a constant. When the rule is respected, it turns green, and is grey otherwise.
 
 If you don't understand what the rule means, try reading the documentation about different functions"
+
+[node name="BDots_doc" type="Control" parent="."]
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="BDots_doc"]
+layout_mode = 0
+offset_left = 947.0
+offset_top = 204.0
+offset_right = 1653.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Blue Dots"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="BDots_doc"]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 319.0
+offset_right = 1791.0
+offset_bottom = 870.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "
+If red dots are enemies that you have to hit, blue dots are your allies! Avoid hitting them with your functions to complete the level.
+
+
+
+
+
+"
+
+[node name="TextureRect" type="TextureRect" parent="BDots_doc"]
+layout_mode = 0
+offset_left = 996.0
+offset_top = 562.0
+offset_right = 1219.0
+offset_bottom = 787.0
+texture = ExtResource("12_5ajj8")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0

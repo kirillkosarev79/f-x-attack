@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bpkxjwfxtg33q"]
+[gd_scene load_steps=27 format=3 uid="uid://bpkxjwfxtg33q"]
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_0ghpn"]
 [ext_resource type="Script" uid="uid://s5kxdr2ck2e1" path="res://scenes/infinite_mode.gd" id="1_2w1g1"]
@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://d2g7lnxfdi2gq" path="res://documentation/doc_icon.png" id="14_g4m5h"]
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_jwli2"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_bq0rs"]
+[ext_resource type="Script" uid="uid://cqoqbt5ouuykc" path="res://scenes/levels/ally_manager.gd" id="18_h8rka"]
+[ext_resource type="Texture2D" uid="uid://dr111d1mdvw8" path="res://documentation/Red_dot.png" id="19_jb2m3"]
+[ext_resource type="Script" uid="uid://drfn3teo5o7i1" path="res://scenes/levels/ally.gd" id="20_cn5hu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.83889705, 0.83889705, 0.8388969, 1)
@@ -60,6 +63,18 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8rka"]
+bg_color = Color(0.05197096, 0.051970966, 0.051970914, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.19434926, 0.19434929, 0.19434911, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uuw6"]
 bg_color = Color(0.3372549, 0.3372549, 0.3372549, 0.5019608)
@@ -393,6 +408,54 @@ offset_bottom = 506.0
 theme_override_font_sizes/font_size = 64
 text = "Quadratic Functions"
 
+[node name="Time" type="CheckBox" parent="Inf_mode_set"]
+offset_left = 1029.0
+offset_top = 158.0
+offset_right = 1780.0
+offset_bottom = 282.0
+theme_override_font_sizes/font_size = 86
+text = "Time Constraints"
+
+[node name="Time" type="HSlider" parent="Inf_mode_set/Time"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 268.0
+offset_right = 551.0
+offset_bottom = 292.0
+theme_override_styles/slider = SubResource("StyleBoxFlat_h8rka")
+min_value = 10.0
+max_value = 1200.0
+value = 30.0
+rounded = true
+
+[node name="Label" type="Label" parent="Inf_mode_set/Time/Time"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -112.0
+offset_right = 435.0
+offset_bottom = -25.0
+theme_override_font_sizes/font_size = 64
+text = "Starting time:"
+
+[node name="Delta" type="HSlider" parent="Inf_mode_set/Time"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 442.0
+offset_right = 551.0
+offset_bottom = 466.0
+theme_override_styles/slider = SubResource("StyleBoxFlat_h8rka")
+max_value = 350.0
+rounded = true
+
+[node name="Label" type="Label" parent="Inf_mode_set/Time/Delta"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -112.0
+offset_right = 440.0
+offset_bottom = -25.0
+theme_override_font_sizes/font_size = 64
+text = "Delta time:"
+
 [node name="Start" type="Button" parent="Inf_mode_set"]
 offset_left = 1557.0
 offset_top = 876.0
@@ -401,6 +464,18 @@ offset_bottom = 1045.0
 theme_override_font_sizes/font_size = 68
 theme_override_styles/normal = SubResource("StyleBoxFlat_1uuw6")
 text = "Start>"
+
+[node name="AllyManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("18_h8rka")
+
+[node name="ally" type="Sprite2D" parent="AllyManager"]
+position = Vector2(176.8125, 783.8125)
+scale = Vector2(0.007910164, 0.007194026)
+texture = ExtResource("19_jb2m3")
+script = ExtResource("20_cn5hu")
 
 [connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
 [connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]

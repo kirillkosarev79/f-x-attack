@@ -32,6 +32,16 @@ func linear_placement():
 		var x = randi_range(-5,5)
 		$EnemyManager.place_enemy_at(i,Vector2(x,x*coeff+a))
 
+func quadratic_placement():
+	$EnemyManager.enemy_amount = 3
+	$EnemyManager.create_enemies()
+	var a = randi_range(-2,2)
+	var b = randi_range(-2,2)
+	var c = randi_range(-5,5)
+	for i in $EnemyManager.get_children():
+		var x = randi_range(-5,5)
+		$EnemyManager.place_enemy_at(i,Vector2(x,a*pow(x,2)+b*x+c))
+
 func next_inf_lvl():
 	score += 1
 	$"UI/Score".text = "Score:"+str(score)
@@ -45,6 +55,8 @@ func next_inf_lvl():
 		const_placement()
 	elif current_func_type == "Linear":
 		linear_placement()
+	elif current_func_type == "Quadratic":
+		quadratic_placement()
 	
 func start_pressed():
 	$Inf_mode_set.visible = false

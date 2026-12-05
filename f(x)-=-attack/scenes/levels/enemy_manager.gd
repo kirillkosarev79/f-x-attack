@@ -16,7 +16,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	if are_enemies_touched() and not already_touched:
+	if not $"../AllyManager".are_allies_touched() and are_enemies_touched() and not already_touched :
 		already_touched = true
 		death_animation()
 		await get_tree().create_timer(2).timeout

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://0ka6hfsa2f75"]
+[gd_scene load_steps=23 format=3 uid="uid://0ka6hfsa2f75"]
 
 [ext_resource type="Script" uid="uid://bbih2n8wadgbv" path="res://scenes/levels/level_4.gd" id="1_w24lh"]
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="2_5sfmg"]
@@ -17,6 +17,9 @@
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="14_w1hcc"]
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_y3vdi"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_irrt8"]
+[ext_resource type="Script" uid="uid://cqoqbt5ouuykc" path="res://scenes/levels/ally_manager.gd" id="18_q6dln"]
+[ext_resource type="Texture2D" uid="uid://dr111d1mdvw8" path="res://documentation/Red_dot.png" id="19_qtppw"]
+[ext_resource type="Script" uid="uid://drfn3teo5o7i1" path="res://scenes/levels/ally.gd" id="20_atlnk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.83889705, 0.83889705, 0.8388969, 1)
@@ -291,6 +294,18 @@ script = ExtResource("14_w1hcc")
 [node name="Documentation" parent="." instance=ExtResource("17_irrt8")]
 visible = false
 layout_mode = 1
+
+[node name="AllyManager" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("18_q6dln")
+
+[node name="ally" type="Sprite2D" parent="AllyManager"]
+position = Vector2(176.8125, 783.8125)
+scale = Vector2(0.007910164, 0.007194026)
+texture = ExtResource("19_qtppw")
+script = ExtResource("20_atlnk")
 
 [connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
 [connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]

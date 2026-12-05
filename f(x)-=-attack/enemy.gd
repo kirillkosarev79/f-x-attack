@@ -34,5 +34,5 @@ func is_touching_function() -> bool:
 		var y = Renderer.test_function(expression, x)
 		if Vector2(x,y)== MathProcessor.world_to_math(self.position):
 			return true
-
+	
 	return false

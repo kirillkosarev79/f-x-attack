@@ -6,7 +6,8 @@ extends Tree
 	"Quadratic\n functions:\n Part1": root.get_node("Parabolas_doc1"),
 	"Quadratic\n functions:\n Part2": root.get_node("Parabolas_doc2"),
 	"Basics": root.get_node("Basics_doc"),
-	"Rules": root.get_node("Rules_doc")}
+	"Rules": root.get_node("Rules_doc"),
+	"Blue Dots": root.get_node("BDots_doc")}
 
 # Called when the node enters the scene tree for the first time.
 @onready var tree: Tree = self
@@ -40,6 +41,9 @@ func _ready():
 	
 	var rules = tree.create_item(gameplay)
 	rules.set_text(0,"Rules")
+	
+	var blue_dots = tree.create_item(gameplay)
+	blue_dots.set_text(0,"Blue Dots")
 	
 	functions.collapsed = true
 	gameplay.collapsed = true

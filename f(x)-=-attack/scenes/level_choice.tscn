@@ -200,3 +200,39 @@ theme_override_styles/normal = ExtResource("3_h85lv")
 text = "Levels"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(-59, 0)
+points = PackedVector2Array(346, 333, 896, 333)
+default_color = Color(1, 0.64705884, 0, 1)
+
+[node name="Line2D" type="Line2D" parent="Line2D"]
+position = Vector2(780, 2.3841858e-07)
+scale = Vector2(0.97894734, 1)
+points = PackedVector2Array(346, 333, 896, 333)
+default_color = Color(1, 0.64705884, 0, 1)
+
+[node name="Line2D2" type="Line2D" parent="Line2D"]
+position = Vector2(0, -3)
+rotation = 1.1801984
+points = PackedVector2Array(442.4839, -197.39563, 670.8802, -103.35249)
+default_color = Color(1, 0.64705884, 0, 1)
+
+[node name="Line2D3" type="Line2D" parent="Line2D"]
+position = Vector2(1303, -6.9999695)
+rotation = 1.1850655
+points = PackedVector2Array(442.06815, -198.24414, 673.6991, -104.18494)
+default_color = Color(1, 0.64705884, 0, 1)
+
+[node name="Line2D4" type="Line2D" parent="Line2D"]
+points = PackedVector2Array(348, 573, 1656, 573)
+default_color = Color(1, 0.64705884, 0, 1)
+
+[node name="Label" type="Label" parent="Line2D"]
+offset_left = 948.0
+offset_top = 309.0
+offset_right = 1082.0
+offset_bottom = 353.0
+theme_override_colors/font_color = Color(1, 0.64705884, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Tutorial"

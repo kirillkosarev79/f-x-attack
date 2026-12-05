@@ -9,6 +9,7 @@ var lines = {"Now let's introduce you to [color=green]rules[/color]":"screen",
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$EnemyManager.place_enemies()
 	$"UI/Tips".play_dialogue(lines)
 	rules.active_rules.append("constants")
 
