@@ -12,6 +12,7 @@ func _process(delta: float) -> void:
 	
 func place_ally_at(ally,coords:Vector2):
 	ally.position = MathProcessor.math_to_world(coords)
+	ally.visible=true
 func are_allies_touched():
 	for i in get_children():
 		if i.is_touching_function() and i.visible:
@@ -22,7 +23,8 @@ func create_allies():
 	for i in get_children():
 		if not i.name == "ally":
 			i.queue_free()
-		else: i.visible = false
+		else:
+			i.visible=false
 	for i in range(ally_amount):
 		if i == 0:
 			continue

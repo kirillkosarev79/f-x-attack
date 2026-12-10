@@ -1,0 +1,118 @@
+[gd_scene load_steps=2 format=3 uid="uid://y75dcjbbc08d"]
+
+[ext_resource type="Script" uid="uid://c8q7v5375x21l" path="res://inf_mode_end.gd" id="1_rnfon"]
+
+[node name="Inf_Mode_end" type="Control"]
+process_mode = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rnfon")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1918.0
+offset_bottom = 1089.0
+
+[node name="Results" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 753.0
+offset_top = 68.0
+offset_right = 1106.0
+offset_bottom = 197.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 96
+text = "Results"
+
+[node name="Score" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 1243.0
+offset_top = 201.0
+offset_right = 1369.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Score"
+
+[node name="Constants" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 302.0
+offset_right = 765.0
+offset_bottom = 409.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Constants"
+
+[node name="Label" type="Label" parent="ColorRect/Constants"]
+layout_mode = 0
+offset_left = 907.0
+offset_top = 10.0
+offset_right = 1071.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+
+[node name="Linears" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 421.0
+offset_right = 771.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Linears"
+
+[node name="Label" type="Label" parent="ColorRect/Linears"]
+layout_mode = 0
+offset_left = 902.0
+offset_top = 10.0
+offset_right = 1066.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+
+[node name="Quadratic" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 538.0
+offset_right = 769.0
+offset_bottom = 645.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Quadratic"
+
+[node name="Label" type="Label" parent="ColorRect/Quadratic"]
+layout_mode = 0
+offset_left = 902.0
+offset_top = 10.0
+offset_right = 1066.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+
+[node name="Total" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 778.0
+offset_right = 771.0
+offset_bottom = 885.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 62
+text = "Total"
+
+[node name="Label" type="Label" parent="ColorRect/Total"]
+layout_mode = 0
+offset_left = 902.0
+offset_top = 10.0
+offset_right = 1066.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"

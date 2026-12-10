@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://bpkxjwfxtg33q"]
+[gd_scene load_steps=32 format=3 uid="uid://bpkxjwfxtg33q"]
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_0ghpn"]
 [ext_resource type="Script" uid="uid://s5kxdr2ck2e1" path="res://scenes/infinite_mode.gd" id="1_2w1g1"]
@@ -16,10 +16,14 @@
 [ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="13_pjtj3"]
 [ext_resource type="Texture2D" uid="uid://d2g7lnxfdi2gq" path="res://documentation/doc_icon.png" id="14_g4m5h"]
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_jwli2"]
+[ext_resource type="Script" uid="uid://c6kry3fcoibop" path="res://scenes/timer.gd" id="16_cn5hu"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_bq0rs"]
 [ext_resource type="Script" uid="uid://cqoqbt5ouuykc" path="res://scenes/levels/ally_manager.gd" id="18_h8rka"]
+[ext_resource type="Script" uid="uid://60xbgvgvtv8f" path="res://scenes/timeslider.gd" id="18_jb2m3"]
 [ext_resource type="Texture2D" uid="uid://dr111d1mdvw8" path="res://documentation/Red_dot.png" id="19_jb2m3"]
+[ext_resource type="Script" uid="uid://c34nw7x2s7imu" path="res://scenes/timeconst.gd" id="19_n60p1"]
 [ext_resource type="Script" uid="uid://drfn3teo5o7i1" path="res://scenes/levels/ally.gd" id="20_cn5hu"]
+[ext_resource type="PackedScene" uid="uid://y75dcjbbc08d" path="res://inf_mode_end.tscn" id="24_g4m5h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0.83889705, 0.83889705, 0.8388969, 1)
@@ -63,6 +67,18 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n60p1"]
+bg_color = Color(0.9428228, 0.94282264, 0.94282264, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8rka"]
 bg_color = Color(0.05197096, 0.051970966, 0.051970914, 1)
@@ -310,15 +326,6 @@ icon = ExtResource("14_g4m5h")
 expand_icon = true
 script = ExtResource("15_jwli2")
 
-[node name="Label" type="Label" parent="UI"]
-offset_left = 9.0
-offset_top = 998.0
-offset_right = 624.0
-offset_bottom = 1074.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 26
-text = "SPACE to return to the origin"
-
 [node name="GiveUpButton" type="Button" parent="UI"]
 offset_left = 1490.0
 offset_top = 907.0
@@ -339,6 +346,22 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ujjcf")
 text = "Score:"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="UI"]
+one_shot = true
+script = ExtResource("16_cn5hu")
+
+[node name="Label" type="Label" parent="UI/Timer"]
+offset_left = 755.0
+offset_top = 24.0
+offset_right = 947.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_n60p1")
+text = "Time left:
+"
+horizontal_alignment = 1
 
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0
@@ -415,6 +438,7 @@ offset_right = 1780.0
 offset_bottom = 282.0
 theme_override_font_sizes/font_size = 86
 text = "Time Constraints"
+script = ExtResource("19_n60p1")
 
 [node name="Time" type="HSlider" parent="Inf_mode_set/Time"]
 layout_mode = 0
@@ -427,6 +451,7 @@ min_value = 10.0
 max_value = 1200.0
 value = 30.0
 rounded = true
+script = ExtResource("18_jb2m3")
 
 [node name="Label" type="Label" parent="Inf_mode_set/Time/Time"]
 layout_mode = 0
@@ -437,6 +462,14 @@ offset_bottom = -25.0
 theme_override_font_sizes/font_size = 64
 text = "Starting time:"
 
+[node name="ValueLab" type="Label" parent="Inf_mode_set/Time/Time"]
+layout_mode = 0
+offset_left = 476.0
+offset_top = -108.0
+offset_right = 566.0
+offset_bottom = -21.0
+theme_override_font_sizes/font_size = 64
+
 [node name="Delta" type="HSlider" parent="Inf_mode_set/Time"]
 layout_mode = 0
 offset_left = 24.0
@@ -446,6 +479,7 @@ offset_bottom = 466.0
 theme_override_styles/slider = SubResource("StyleBoxFlat_h8rka")
 max_value = 350.0
 rounded = true
+script = ExtResource("18_jb2m3")
 
 [node name="Label" type="Label" parent="Inf_mode_set/Time/Delta"]
 layout_mode = 0
@@ -455,6 +489,14 @@ offset_right = 440.0
 offset_bottom = -25.0
 theme_override_font_sizes/font_size = 64
 text = "Delta time:"
+
+[node name="ValueLab" type="Label" parent="Inf_mode_set/Time/Delta"]
+layout_mode = 0
+offset_left = 395.0
+offset_top = -104.0
+offset_right = 485.0
+offset_bottom = -17.0
+theme_override_font_sizes/font_size = 64
 
 [node name="Start" type="Button" parent="Inf_mode_set"]
 offset_left = 1557.0
@@ -477,8 +519,14 @@ scale = Vector2(0.007910164, 0.007194026)
 texture = ExtResource("19_jb2m3")
 script = ExtResource("20_cn5hu")
 
+[node name="Inf_Mode_end" parent="." instance=ExtResource("24_g4m5h")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
 [connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]
 [connection signal="pressed" from="UI/Container/sine" to="UI/Container/Function1/LineEdit" method="sine_pressed"]
 [connection signal="pressed" from="UI/DocButton" to="UI/DocButton" method="_pressed"]
+[connection signal="pressed" from="UI/GiveUpButton" to="." method="finished"]
+[connection signal="timeout" from="UI/Timer" to="." method="finished"]
 [connection signal="pressed" from="Inf_mode_set/Start" to="." method="start_pressed"]

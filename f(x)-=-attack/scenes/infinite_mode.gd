@@ -2,7 +2,9 @@ extends Control
 @onready var rules = get_node("UI/Rules")
 var func_settings = []
 var rule_settings = []
-var score = -1
+
+var current_func = ''
+var scores = {'const':0,'lin':0,'quad':0}
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	pass
@@ -17,6 +19,7 @@ func next_level():
 	
 	
 func const_placement():
+	current_func = 'const'
 	$EnemyManager.enemy_amount=randi_range(1,3)
 	$EnemyManager.create_enemies()
 	var y = randi_range(-20,20)
@@ -24,15 +27,23 @@ func const_placement():
 		$EnemyManager.place_enemy_at(i,Vector2(randi_range(-20,20),y))
 
 func linear_placement():
-	$EnemyManager.enemy_amount=randi_range(2,3)
+	current_func = 'lin'
+	$EnemyManager.enemy_amount=randi_range(1,3)
 	$EnemyManager.create_enemies()
 	var a = randi_range(-10,10)
 	var coeff = randi_range(-5,5)
-	for i in $EnemyManager.get_children():
-		var x = randi_range(-5,5)
-		$EnemyManager.place_enemy_at(i,Vector2(x,x*coeff+a))
+	if $EnemyManager.enemy_amount == 1:
+		$EnemyManager.place_enemy_at($EnemyManager/enemy,Vector2(a, coeff))
+		$AllyManager.ally_amount = 1
+		$AllyManager.create_allies()
+		$AllyManager.place_ally_at($AllyManager.get_child(0), Vector2(a+randi_range(-3,5), coeff))
+	else:
+		for i in $EnemyManager.get_children():
+			var x = randi_range(-5,5)
+			$EnemyManager.place_enemy_at(i,Vector2(x,x*coeff+a))
 
 func quadratic_placement():
+	current_func = 'quad'
 	$EnemyManager.enemy_amount = 3
 	$EnemyManager.create_enemies()
 	var a = randi_range(-2,2)
@@ -43,8 +54,13 @@ func quadratic_placement():
 		$EnemyManager.place_enemy_at(i,Vector2(x,a*pow(x,2)+b*x+c))
 
 func next_inf_lvl():
-	score += 1
-	$"UI/Score".text = "Score:"+str(score)
+	$AllyManager.ally_amount = 0
+	$AllyManager.create_allies()
+	if current_func:
+		scores[current_func]+=1
+	if $'Inf_mode_set/Time'.button_pressed:
+		$"UI/Timer/Label".visible = true
+		$'UI/Timer'.start()
 	var current_func_type = func_settings.pick_random()
 	rules.active_rules = []
 	rules.active_rules.append(rule_settings.pick_random())
@@ -60,6 +76,12 @@ func next_inf_lvl():
 	
 func start_pressed():
 	$Inf_mode_set.visible = false
+	$'UI/Timer'.wait_time = $'Inf_mode_set/Time/Time'.value
+	if $'Inf_mode_set/Time'.button_pressed:
+		$"UI/Timer/Label".visible = true
+		$'UI/Timer'.start()
+	else:
+		$"UI/Timer/Label".visible = false
 	process_mode = Node.PROCESS_MODE_INHERIT
 	
 	for i in $"Inf_mode_set/Functions".get_children():
@@ -67,3 +89,10 @@ func start_pressed():
 			func_settings.append(i.name)
 			
 	next_inf_lvl()
+	$'UI/Timer'.start($'Inf_mode_set/Time/Time'.value)
+	
+func finished():
+	$Inf_Mode_end.const_completed = scores['const']
+	$Inf_Mode_end.linear_completed = scores['lin']
+	$Inf_Mode_end.quadratic_completed = scores['quad']
+	$Inf_Mode_end.result()
