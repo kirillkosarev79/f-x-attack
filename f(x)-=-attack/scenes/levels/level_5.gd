@@ -1,6 +1,6 @@
 extends Control
 @onready var rules = get_node("UI/Rules")
-var lines = {"Blue dots are allies, avoid hitting them with your fuinction to complete the level":"kill 2",
+var lines = {"Blue dots are allies, avoid hitting them with your fuinction to complete the level":"kill 1",
 "Level complete! Continue to next level?":"screen next_level",
 }
 # Called when the node enters the scene tree for the first time

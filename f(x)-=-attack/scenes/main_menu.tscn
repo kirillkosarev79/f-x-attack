@@ -1,12 +1,16 @@
-[gd_scene load_steps=8 format=3 uid="uid://dflyeg1ovnjco"]
+[gd_scene load_steps=12 format=3 uid="uid://dflyeg1ovnjco"]
 
 [ext_resource type="FontFile" uid="uid://by1qvk8ki8k1f" path="res://lmmono9-regular.otf" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://cm8hmcnxwulmx" path="res://scenes/main_menu.gd" id="1_lgwnu"]
 [ext_resource type="Script" uid="uid://d3pa1ejja0yff" path="res://levels_button.gd" id="2_fu7sn"]
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="2_glbon"]
 [ext_resource type="Script" uid="uid://bcxc4b1wr8nxr" path="res://infite_button.gd" id="3_jix8l"]
 [ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="3_nlkkf"]
+[ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="4_flqon"]
 [ext_resource type="Script" uid="uid://b2vswtklewc4n" path="res://scenes/documentation_button.gd" id="6_oa1go"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="7_oa1go"]
+[ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="8_tbmy8"]
+[ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="9_jk1qb"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -15,11 +19,24 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_lgwnu")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1079.0
+
+[node name="MathProcessor" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_jk1qb")
+
+[node name="Grid" type="Node2D" parent="."]
+script = ExtResource("8_tbmy8")
+
+[node name="Renderer" type="Node2D" parent="."]
+script = ExtResource("4_flqon")
 
 [node name="LevelsButton" type="Button" parent="."]
 layout_mode = 0
@@ -93,6 +110,26 @@ theme_override_styles/normal = ExtResource("2_glbon")
 theme_override_styles/pressed = ExtResource("3_nlkkf")
 theme_override_styles/hover = ExtResource("3_nlkkf")
 text = "Quit"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 762.0
+offset_top = 106.0
+offset_right = 1772.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 148
+text = "f(x) = attack"
+
+[node name="By KIR KOS" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1750.0
+offset_top = 1035.0
+offset_right = 1918.0
+offset_bottom = 1079.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "By KIR KOS"
 
 [node name="Documentation" parent="." instance=ExtResource("7_oa1go")]
 visible = false

@@ -253,6 +253,16 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 26
 text = "SPACE to return to the origin"
 
+[node name="tip" type="Label" parent="UI"]
+visible = false
+offset_left = 1356.0
+offset_top = 13.0
+offset_right = 1859.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "stuck? try reading the documentation -->"
+
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0
 offset_right = 121.0

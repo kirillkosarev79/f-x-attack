@@ -76,12 +76,12 @@ func next_inf_lvl():
 	
 func start_pressed():
 	$Inf_mode_set.visible = false
-	$'UI/Timer'.wait_time = $'Inf_mode_set/Time/Time'.value
 	if $'Inf_mode_set/Time'.button_pressed:
+		$'UI/Timer'.wait_time = $'Inf_mode_set/Time/Time'.value
 		$"UI/Timer/Label".visible = true
 		$'UI/Timer'.start()
 	else:
-		$"UI/Timer/Label".visible = false
+		$"UI/Timer/Label".queue_free()
 	process_mode = Node.PROCESS_MODE_INHERIT
 	
 	for i in $"Inf_mode_set/Functions".get_children():
@@ -89,7 +89,8 @@ func start_pressed():
 			func_settings.append(i.name)
 			
 	next_inf_lvl()
-	$'UI/Timer'.start($'Inf_mode_set/Time/Time'.value)
+	if $'Inf_mode_set/Time'.button_pressed:
+		$'UI/Timer'.start($'Inf_mode_set/Time/Time'.value)
 	
 func finished():
 	$Inf_Mode_end.const_completed = scores['const']

@@ -13,6 +13,7 @@ extends Tree
 @onready var tree: Tree = self
 
 func _ready():
+	$'../../'.z_index = 99
 	var root = tree.create_item()
 
 	var functions = tree.create_item(root)
