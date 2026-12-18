@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dflyeg1ovnjco"]
+[gd_scene load_steps=13 format=3 uid="uid://dflyeg1ovnjco"]
 
 [ext_resource type="FontFile" uid="uid://by1qvk8ki8k1f" path="res://lmmono9-regular.otf" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://cm8hmcnxwulmx" path="res://scenes/main_menu.gd" id="1_lgwnu"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="7_oa1go"]
 [ext_resource type="Script" uid="uid://b4dx5of8ekdtt" path="res://grid.gd" id="8_tbmy8"]
 [ext_resource type="Script" uid="uid://wjnw87kdgdtr" path="res://math_processor.gd" id="9_jk1qb"]
+[ext_resource type="Script" uid="uid://ctntlur0qrq12" path="res://scenes/quit_button.gd" id="11_flqon"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -110,6 +111,7 @@ theme_override_styles/normal = ExtResource("2_glbon")
 theme_override_styles/pressed = ExtResource("3_nlkkf")
 theme_override_styles/hover = ExtResource("3_nlkkf")
 text = "Quit"
+script = ExtResource("11_flqon")
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 0
@@ -136,3 +138,4 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="DocumentationButton" to="DocumentationButton" method="_pressed"]
+[connection signal="pressed" from="QuitButton" to="QuitButton" method="_pressed"]

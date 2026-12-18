@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://5b57pckm7nf6"]
+[gd_scene load_steps=25 format=3 uid="uid://5b57pckm7nf6"]
 
 [ext_resource type="Script" uid="uid://hjmipv1t17b8" path="res://scenes/levels/level_6.gd" id="1_rx4po"]
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="2_e257y"]
@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="16_c8ocx"]
 [ext_resource type="Texture2D" uid="uid://d2g7lnxfdi2gq" path="res://documentation/doc_icon.png" id="17_mokrb"]
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="18_qab5v"]
+[ext_resource type="Script" uid="uid://b6kp25yvs2d2u" path="res://scenes/levels/counter.gd" id="19_e257y"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="19_pok8i"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="20_ddpvl"]
 
@@ -325,6 +326,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e257y")
 text = "Enemies:"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("19_e257y")
 
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0

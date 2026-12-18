@@ -1,5 +1,6 @@
 extends Control
 @onready var rules = get_node("UI/Rules")
+@onready var total_enemies = 1
 var lines = {"":"kill 1",
 "Level complete! Continue to next level?":"screen next_level",
 }
@@ -28,5 +29,5 @@ func _process(delta: float) -> void:
 	pass
 	
 func next_level():
-	get_tree().change_scene_to_file("res://scenes/levels/level6.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/level7.tscn")
 	

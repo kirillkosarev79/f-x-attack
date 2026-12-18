@@ -462,7 +462,7 @@ theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
 bbcode_enabled = true
 text = "
-If red dots are enemies that you have to hit, blue dots are your allies! Avoid hitting them with your functions to complete the level.
+If red dots are enemies that you have to hit, blue dots are your allies. Avoid hitting them with your functions to complete the level.
 
 
 

@@ -115,9 +115,9 @@ script = ExtResource("1_0ghpn")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0
-offset_left = -2623.0
+offset_left = -2570.0
 offset_top = -2239.0
-offset_right = 5393.0
+offset_right = 5446.0
 offset_bottom = 4102.0
 
 [node name="Grid" type="Node2D" parent="."]
@@ -515,6 +515,8 @@ offset_right = 1873.0
 offset_bottom = 1045.0
 theme_override_font_sizes/font_size = 68
 theme_override_styles/normal = SubResource("StyleBoxFlat_1uuw6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1uuw6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1uuw6")
 text = "Start>"
 
 [node name="AllyManager" type="Control" parent="."]
