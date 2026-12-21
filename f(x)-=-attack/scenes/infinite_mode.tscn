@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bpkxjwfxtg33q"]
+[gd_scene load_steps=40 format=3 uid="uid://bpkxjwfxtg33q"]
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_0ghpn"]
 [ext_resource type="Script" uid="uid://s5kxdr2ck2e1" path="res://scenes/infinite_mode.gd" id="1_2w1g1"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://c48t8pndxl7og" path="res://renderer.gd" id="6_uqnpm"]
 [ext_resource type="Script" uid="uid://dd60ccbthiyg4" path="res://tooltip.gd" id="7_in5un"]
 [ext_resource type="Script" uid="uid://cwjgy7imnrdj2" path="res://scenes/levels/line_edit.gd" id="9_h8rka"]
+[ext_resource type="Script" uid="uid://c8x6yecuieol" path="res://scenes/confirm_func.gd" id="10_bq0rs"]
 [ext_resource type="Script" uid="uid://dvv4yiret5v06" path="res://tips.gd" id="10_jb2m3"]
 [ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="11_cn5hu"]
 [ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="12_n60p1"]
@@ -18,11 +19,13 @@
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_jwli2"]
 [ext_resource type="Script" uid="uid://c6kry3fcoibop" path="res://scenes/timer.gd" id="16_cn5hu"]
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_bq0rs"]
+[ext_resource type="Script" uid="uid://bhgm2vxlsb8qw" path="res://scenes/guesses.gd" id="18_5q010"]
 [ext_resource type="Script" uid="uid://cqoqbt5ouuykc" path="res://scenes/levels/ally_manager.gd" id="18_h8rka"]
 [ext_resource type="Script" uid="uid://60xbgvgvtv8f" path="res://scenes/timeslider.gd" id="18_jb2m3"]
 [ext_resource type="Texture2D" uid="uid://dr111d1mdvw8" path="res://documentation/Red_dot.png" id="19_jb2m3"]
 [ext_resource type="Script" uid="uid://c34nw7x2s7imu" path="res://scenes/timeconst.gd" id="19_n60p1"]
 [ext_resource type="Script" uid="uid://drfn3teo5o7i1" path="res://scenes/levels/ally.gd" id="20_cn5hu"]
+[ext_resource type="Texture2D" uid="uid://wrls3vio7awc" path="res://textures/info.png" id="21_g4m5h"]
 [ext_resource type="PackedScene" uid="uid://y75dcjbbc08d" path="res://inf_mode_end.tscn" id="24_g4m5h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
@@ -36,6 +39,9 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwli2"]
+bg_color = Color(0.10220986, 0.6452111, 1.92523e-07, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8i1lk"]
 bg_color = Color(0.74509805, 0.74509805, 0.74509805, 0.8117647)
@@ -91,6 +97,16 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bq0rs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5q010"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2mhdr"]
+
+[sub_resource type="Theme" id="Theme_jonwv"]
+default_font_size = 63
+/fonts/Font_size = null
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uuw6"]
 bg_color = Color(0.3372549, 0.3372549, 0.3372549, 0.5019608)
@@ -204,6 +220,15 @@ offset_right = 307.0
 offset_bottom = 201.0
 text = "sin
 "
+
+[node name="ConfirmFunc" type="Button" parent="UI/Container"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 139.0
+offset_right = 380.0
+offset_bottom = 194.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_jwli2")
+script = ExtResource("10_bq0rs")
 
 [node name="Tips" type="Control" parent="UI"]
 layout_mode = 3
@@ -373,6 +398,19 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "stuck? try reading the documentation -->"
 
+[node name="Guesses" type="Label" parent="UI"]
+offset_left = 411.0
+offset_top = 152.0
+offset_right = 603.0
+offset_bottom = 253.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_n60p1")
+text = "Guesses left:
+"
+horizontal_alignment = 1
+script = ExtResource("18_5q010")
+
 [node name="Tooltip" type="Label" parent="."]
 layout_mode = 0
 offset_left = 2.0
@@ -444,7 +482,7 @@ text = "Quadratic Functions"
 [node name="Time" type="CheckBox" parent="Inf_mode_set"]
 offset_left = 1029.0
 offset_top = 158.0
-offset_right = 1780.0
+offset_right = 1800.0
 offset_bottom = 282.0
 theme_override_font_sizes/font_size = 86
 text = "Time Constraints"
@@ -508,6 +546,41 @@ offset_right = 485.0
 offset_bottom = -17.0
 theme_override_font_sizes/font_size = 64
 
+[node name="LimitedGu" type="CheckBox" parent="Inf_mode_set"]
+offset_left = 124.0
+offset_top = 703.0
+offset_right = 823.0
+offset_bottom = 827.0
+theme_override_font_sizes/font_size = 86
+text = "Limited Guesses"
+script = ExtResource("19_n60p1")
+
+[node name="Info" type="Button" parent="Inf_mode_set/LimitedGu"]
+layout_mode = 0
+offset_left = 717.0
+offset_top = 32.0
+offset_right = 791.0
+offset_bottom = 108.0
+theme_override_icons/icon = ExtResource("21_g4m5h")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bq0rs")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5q010")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2mhdr")
+expand_icon = true
+
+[node name="SpinBox" type="SpinBox" parent="Inf_mode_set/LimitedGu"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 140.0
+offset_right = 617.0
+offset_bottom = 246.0
+focus_behavior_recursive = 1
+theme = SubResource("Theme_jonwv")
+min_value = 1.0
+value = 1.0
+rounded = true
+suffix = "guesses"
+custom_arrow_step = 1.0
+
 [node name="Start" type="Button" parent="Inf_mode_set"]
 offset_left = 1557.0
 offset_top = 876.0
@@ -538,6 +611,7 @@ layout_mode = 1
 [connection signal="pressed" from="UI/Container/cosine" to="UI/Container/Function1/LineEdit" method="cosine_pressed"]
 [connection signal="pressed" from="UI/Container/tangent" to="UI/Container/Function1/LineEdit" method="tangent_pressed"]
 [connection signal="pressed" from="UI/Container/sine" to="UI/Container/Function1/LineEdit" method="sine_pressed"]
+[connection signal="pressed" from="UI/Container/ConfirmFunc" to="UI/Container/ConfirmFunc" method="pressed"]
 [connection signal="pressed" from="UI/DocButton" to="UI/DocButton" method="_pressed"]
 [connection signal="pressed" from="UI/GiveUpButton" to="." method="finished"]
 [connection signal="timeout" from="UI/Timer" to="." method="finished"]

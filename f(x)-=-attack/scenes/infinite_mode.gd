@@ -83,7 +83,6 @@ func start_pressed():
 	else:
 		$"UI/Timer/Label".queue_free()
 	process_mode = Node.PROCESS_MODE_INHERIT
-	
 	for i in $"Inf_mode_set/Functions".get_children():
 		if i.button_pressed:
 			func_settings.append(i.name)

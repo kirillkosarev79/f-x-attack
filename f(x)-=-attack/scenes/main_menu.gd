@@ -22,7 +22,6 @@ func rand_draw() -> void:
 		var c = randi_range(-5,5)
 		equ = (str(a)+'x^2+'+str(b)+'+'+str(c))
 	
-	print(equ)
 	var new_rend = $Renderer.duplicate()
 	new_rend.animation_speed = 500
 	new_rend.col = Color(randf(), randf(), randf())

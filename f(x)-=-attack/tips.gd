@@ -37,14 +37,17 @@ func play_dialogue(lines):
 			func_label.text = ""
 			func_label.visible = false
 		elif args[0]=="kill":
-			for i in line:
-				await get_tree().create_timer(0.01).timeout
-				display_screen_line(screen_label.text+i)
+			if line != ' ':
+				for i in line:
+					await get_tree().create_timer(0.01).timeout
+					display_screen_line(screen_label.text+i)
 			var previous_kills = get_node("../../EnemyManager").enemies_killed
 			while get_node("../../EnemyManager").enemies_killed != int(args[1]):
 				while get_node("../../EnemyManager").enemies_killed == previous_kills:
 					await get_tree().process_frame
 				previous_kills = get_node("../../EnemyManager").enemies_killed
+			if args[-1] == "next":
+				$"../../".next_pos()
 			
 			screen_label.text = ""
 			screen_label.visible = false

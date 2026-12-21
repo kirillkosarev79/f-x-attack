@@ -4,6 +4,7 @@ extends Sprite2D
 @onready var FunctionInput = get_node("../../UI/Container/Function1/LineEdit")
 @onready var Renderer = get_node("../../Renderer")
 @onready var rules = get_node("../../UI/Rules")
+@export var function = ""
 @export var alive = true
 
 var was_touching := false
@@ -19,7 +20,10 @@ func new_position():
 func is_touching_function() -> bool:
 	if not rules.check_rules_respected():
 		return false
-	var function: String = FunctionInput.text
+	if get_node_or_null("../../Inf_mode_set/LimitedGu"):
+		if not $"../../Inf_mode_set/LimitedGu".button_pressed:
+			function  = FunctionInput.text
+	else:function  = FunctionInput.text
 
 
 	if function.is_empty():
@@ -29,10 +33,9 @@ func is_touching_function() -> bool:
 
 	var step := 0.05
 
-	for i in range(-400, 401):
-		var x := i * step
-		var y = Renderer.test_function(expression, x)
-		if Vector2(x,y)== MathProcessor.world_to_math(self.position):
-			return true
+
+	var y = Renderer.test_function(expression, MathProcessor.world_to_math(self.position.x))
+	if y == MathProcessor.world_to_math(self.position):
+		return true
 	
 	return false

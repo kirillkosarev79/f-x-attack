@@ -2,6 +2,7 @@ extends Sprite2D
 @onready var FunctionInput = get_node("../../UI/Container/Function1/LineEdit")
 @onready var Renderer = get_node("../../Renderer")
 @onready var MathProcessor = get_node("../../MathProcessor")
+@export var function = ''
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -12,7 +13,10 @@ func _process(delta: float) -> void:
 	pass
 	
 func is_touching_function() -> bool:
-	var function: String = FunctionInput.text
+	if get_node_or_null("../../Inf_mode_set/LimitedGu"):
+		if not $"../../Inf_mode_set/LimitedGu".button_pressed:
+			function  = FunctionInput.text
+	else:function  = FunctionInput.text
 
 
 	if function.is_empty():

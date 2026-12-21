@@ -11,6 +11,7 @@ func _process(delta: float) -> void:
 	if button_pressed:
 		for i in get_children():
 			i.visible = true
+			
 	else:
 		for i in get_children():
 			i.visible = false

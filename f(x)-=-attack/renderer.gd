@@ -3,27 +3,47 @@ extends Node2D
 
 @onready var MathProcessor = get_node("../MathProcessor")
 
-var current_function := ""
-
+@export var current_function := ""
+@export var new_function := ""
 var animation_points := PackedVector2Array()
 var animation_progress := 0.0
-var animation_speed := 1500.0
+var animation_speed := 100000.0
 
 var animation_active := false
 var animation_mode := false
+
 var col = Color(0.142, 0.468, 0.0, 1.0)
+
+var compiled_expression := Expression.new()
+var expression_valid := false
+var expression_inputs := [0.0]
+
+var generation_active := false
+var generation_index := 0
+
+var generation_start := -25600 * 5
+var generation_end := 25600 * 5
+
+var generation_step := 0.0005
+var points_per_frame := 4096
+
 
 func _ready() -> void:
 	pass
 
 
 func _process(delta: float) -> void:
-	if get_node_or_null("../UI/Container/Function1/LineEdit"):
-		var new_function = get_node("../UI/Container/Function1/LineEdit").text
+	var line_edit = get_node_or_null("../UI/Container/Function1/LineEdit")
 
-		if new_function != current_function:
+	if line_edit:
+		new_function = line_edit.text
+		
+		if not $"../Inf_mode_set/LimitedGu".button_pressed and new_function != current_function:
 			current_function = new_function
 			animated_draw(current_function)
+
+	if generation_active:
+		generate_points()
 
 	if animation_active:
 		animation_progress += animation_speed * delta
@@ -80,14 +100,9 @@ func clear_function(function: String) -> String:
 
 	return final_function
 
-
-func test_function(function: String, x_value: float) -> float:
+func prepare_expression(function: String) -> String:
 	var expression := function.replace(" ", "")
 	expression = expression.replace("^", "**")
-
-	expression = expression.replace("cos(x)", str(cos(x_value)))
-	expression = expression.replace("sin(x)", str(sin(x_value)))
-	expression = expression.replace("tan(x)", str(tan(x_value)))
 
 	var converted := ""
 
@@ -120,31 +135,63 @@ func test_function(function: String, x_value: float) -> float:
 
 		converted += current
 
-	var expr := Expression.new()
-	var error := expr.parse(converted, ["x"])
+	return converted
 
-	if error != OK:
-		return 0.0
 
-	var result = expr.execute([x_value])
+func compile_function(function: String) -> void:
+	var converted = prepare_expression(function)
 
-	if expr.has_execute_failed():
-		return 0.0
+	expression_valid = false
+
+	var error = compiled_expression.parse(converted, ["x"])
+
+	if error == OK:
+		expression_valid = true
+
+
+func evaluate_function(x_value: float) -> float:
+	if not expression_valid:
+		return NAN
+
+	expression_inputs[0] = x_value
+
+	var result = compiled_expression.execute(expression_inputs)
+
+	if compiled_expression.has_execute_failed():
+		return NAN
 
 	return float(result)
 
 
+func test_function(function: String, x_value: float) -> float:
+	compile_function(function)
+	return evaluate_function(x_value)
+
+
 func draw_function(function):
-	var points = PackedVector2Array()
+	var points := PackedVector2Array()
 	var expression = clear_function(function)
+
+	compile_function(expression)
+
+	if not expression_valid:
+		return
 
 	var step = 0.05
 
-	for i in range(-400*5, 401*5):
+	for i in range(-400 * 5, 401 * 5):
 		var x = i * step
-		var y = test_function(expression, x)
+		var y = evaluate_function(x)
 
 		if is_nan(y) or is_inf(y):
+			if points.size() >= 2:
+				draw_polyline(
+					points,
+					Color(0.0, 0.497, 0.24, 1.0),
+					3.0,
+					true
+				)
+
 			points.clear()
 			continue
 
@@ -167,47 +214,78 @@ func animated_draw(function: String) -> void:
 	animation_progress = 0.0
 
 	animation_mode = true
-	animation_active = true
+	animation_active = false
 
-	var expression = clear_function(function)
-	var step = 0.05
+	generation_index = generation_start
+	generation_active = true
 
-	for i in range(-400*5, 401*5):
-		var x = i * step
-		var y = test_function(expression, x)
+	compile_function(clear_function(function))
+
+	if not expression_valid:
+		generation_active = false
+		queue_redraw()
+		return
+
+	queue_redraw()
+
+
+func generate_points() -> void:
+	if not generation_active:
+		return
+
+	var generated := 0
+
+	while generated < points_per_frame and generation_index <= generation_end:
+		var x = generation_index * generation_step
+		var y = evaluate_function(x)
 
 		if is_nan(y) or is_inf(y):
 			animation_points.append(Vector2(INF, INF))
-			continue
+		else:
+			var world_point = MathProcessor.math_to_world(Vector2(x, y))
+			animation_points.append(world_point)
 
-		var world_point = MathProcessor.math_to_world(Vector2(x, y))
-		animation_points.append(world_point)
+		generation_index += 1
+		generated += 1
+
+	if generation_index > generation_end:
+		generation_active = false
+		animation_active = true
+		animation_progress = 0.0
 
 	queue_redraw()
 
 
 func animated_draw_display() -> void:
-	var points = PackedVector2Array()
+	var visible_count = min(
+		int(animation_progress),
+		animation_points.size()
+	)
 
-	for i in range(min(int(animation_progress), animation_points.size())):
+	if visible_count < 2:
+		return
+
+	var segment := PackedVector2Array()
+
+	for i in range(visible_count):
 		var point = animation_points[i]
 
 		if is_inf(point.x) or is_inf(point.y):
-			if points.size() >= 2:
+			if segment.size() >= 2:
 				draw_polyline(
-					points,
-					Color(0.0, 0.497, 0.24, 1.0),
+					segment,
+					col,
 					3.0,
 					true
 				)
 
-			points.clear()
+			segment.clear()
 		else:
-			points.append(point)
+			segment.append(point)
 
-	if points.size() >= 2:
+	if segment.size() >= 2:
 		draw_polyline(
-			points,
+			segment,
 			col,
 			3.0,
 			true

@@ -27,7 +27,6 @@ func _draw():
 		bg_size = background.size
 		bg_pos = background.position
 	else:
-		push_warning("Background node type not handled in _draw()")
 		return
 
 	var origin = MathProcessor.math_to_world(Vector2(0,0))
