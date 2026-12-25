@@ -1,0 +1,181 @@
+[gd_scene load_steps=3 format=3 uid="uid://csi8b7xisc3ar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbkhe"]
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8juob"]
+bg_color = Color(0.41598046, 0.41598046, 0.41598028, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="Score" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1919.0
+offset_bottom = 1076.0
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 641.0
+offset_top = 122.0
+offset_right = 1319.0
+offset_bottom = 969.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbkhe")
+
+[node name="Results" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 179.0
+offset_top = -109.0
+offset_right = 488.0
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 84
+text = "Results"
+
+[node name="ScoreLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 11.0
+offset_right = 645.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 43
+text = "Score"
+
+[node name="Constant" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 112.0
+offset_right = 500.0
+offset_bottom = 246.0
+theme_override_font_sizes/font_size = 43
+text = "Constant functions"
+
+[node name="Score" type="Label" parent="Panel/Constant"]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 32
+
+[node name="TextureRect" type="CheckBox" parent="Panel/Constant"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 8.0
+offset_right = -4.0
+offset_bottom = 60.0
+toggle_mode = false
+
+[node name="Linear" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 196.0
+offset_right = 457.0
+offset_bottom = 330.0
+theme_override_font_sizes/font_size = 43
+text = "Linear functions"
+
+[node name="Score" type="Label" parent="Panel/Linear"]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 32
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Linear"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 11.0
+offset_right = -23.0
+offset_bottom = 51.0
+
+[node name="Quadratic" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 275.0
+offset_right = 525.0
+offset_bottom = 409.0
+theme_override_font_sizes/font_size = 43
+text = "Quadratic functions"
+
+[node name="Score" type="Label" parent="Panel/Quadratic"]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 32
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Quadratic"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 11.0
+offset_right = -23.0
+offset_bottom = 51.0
+
+[node name="FinalScore" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 571.0
+offset_right = 529.0
+offset_bottom = 705.0
+theme_override_font_sizes/font_size = 43
+text = "Total score"
+
+[node name="Score" type="Label" parent="Panel/FinalScore"]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 12.0
+offset_right = 556.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 32
+
+[node name="TextureRect" type="TextureRect" parent="Panel/FinalScore"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 11.0
+offset_right = -23.0
+offset_bottom = 51.0
+
+[node name="Line2D" type="Line2D" parent="Panel"]
+position = Vector2(-641, -122)
+points = PackedVector2Array(648, 784, 1315, 784)
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -157.0
+offset_top = -148.0
+offset_right = 159.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_8juob")
+text = "Main Menu"

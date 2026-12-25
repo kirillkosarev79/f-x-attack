@@ -86,6 +86,7 @@ func start_pressed():
 	for i in $"Inf_mode_set/Functions".get_children():
 		if i.button_pressed:
 			func_settings.append(i.name)
+	ScoreManager.active_functions = func_settings
 			
 	next_inf_lvl()
 	if $'Inf_mode_set/Time'.button_pressed:

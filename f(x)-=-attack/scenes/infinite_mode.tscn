@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=45 format=3 uid="uid://bpkxjwfxtg33q"]
+=======
+[gd_scene load_steps=24 format=3 uid="uid://bpkxjwfxtg33q"]
+>>>>>>> Stashed changes
 
 [ext_resource type="Script" uid="uid://tjprnr5gh3b5" path="res://camera_2d.gd" id="1_0ghpn"]
 [ext_resource type="Script" uid="uid://s5kxdr2ck2e1" path="res://scenes/infinite_mode.gd" id="1_2w1g1"]
@@ -18,7 +22,11 @@
 [ext_resource type="Script" uid="uid://6olsk5gael3u" path="res://scenes/levels/rules.gd" id="13_pjtj3"]
 [ext_resource type="Texture2D" uid="uid://d2g7lnxfdi2gq" path="res://documentation/doc_icon.png" id="14_g4m5h"]
 [ext_resource type="Script" uid="uid://d0g4kmlwuvl4w" path="res://scenes/levels/doc_button.gd" id="15_jwli2"]
+<<<<<<< Updated upstream
 [ext_resource type="Script" uid="uid://c6kry3fcoibop" path="res://scenes/timer.gd" id="16_cn5hu"]
+=======
+[ext_resource type="Script" uid="uid://b3xs5v6p0r615" path="res://scenes/give_up_button.gd" id="16_1uuw6"]
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://c8r1y2yp3kwcv" path="res://documentation.tscn" id="17_bq0rs"]
 [ext_resource type="Script" uid="uid://bhgm2vxlsb8qw" path="res://scenes/guesses.gd" id="18_5q010"]
 [ext_resource type="Script" uid="uid://cqoqbt5ouuykc" path="res://scenes/levels/ally_manager.gd" id="18_h8rka"]
@@ -399,6 +407,7 @@ offset_bottom = 1055.0
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxFlat_2w1g1")
 text = "Give up?"
+script = ExtResource("16_1uuw6")
 
 [node name="Score" type="Label" parent="UI"]
 offset_left = 450.0
@@ -468,6 +477,7 @@ layout_mode = 1
 
 [node name="Inf_mode_set" type="CanvasLayer" parent="."]
 process_mode = 3
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Inf_mode_set"]
 offset_right = 1917.0
@@ -688,7 +698,11 @@ layout_mode = 1
 [connection signal="pressed" from="UI/Container/sine" to="UI/Container/Function1/LineEdit" method="sine_pressed"]
 [connection signal="pressed" from="UI/Container/ConfirmFunc" to="UI/Container/ConfirmFunc" method="pressed"]
 [connection signal="pressed" from="UI/DocButton" to="UI/DocButton" method="_pressed"]
+<<<<<<< Updated upstream
 [connection signal="pressed" from="UI/GiveUpButton" to="." method="finished"]
 [connection signal="timeout" from="UI/Timer" to="." method="finished"]
 [connection signal="pressed" from="Inf_mode_set/LimitedGu/Info" to="Inf_mode_set/LimitedGu" method="_info_pressed"]
+=======
+[connection signal="pressed" from="UI/GiveUpButton" to="UI/GiveUpButton" method="pressed"]
+>>>>>>> Stashed changes
 [connection signal="pressed" from="Inf_mode_set/Start" to="." method="start_pressed"]
