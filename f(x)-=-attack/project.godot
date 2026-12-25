@@ -17,11 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-<<<<<<< Updated upstream
 User_Settings="*res://user_settings.gd"
-=======
-ScoreManager="*res://score_manager.gd"
->>>>>>> Stashed changes
 
 [display]
 
