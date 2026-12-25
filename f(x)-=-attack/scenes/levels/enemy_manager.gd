@@ -13,8 +13,7 @@ func _ready() -> void:
 		add_child(new_enemy)
 	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func check_touch():
 	
 	if not $"../AllyManager".are_allies_touched() and are_enemies_touched() and not already_touched :
 		already_touched = true

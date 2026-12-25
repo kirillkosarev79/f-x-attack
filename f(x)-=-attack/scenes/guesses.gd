@@ -6,10 +6,11 @@ var a = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
-		
+
 
 func onread():
 	if not guess_set.button_pressed:
+		$"../Container/ConfirmFunc".queue_free()
 		self.queue_free()
 	guesses_total = guess_set.get_child(1).value
 	guesses_left = guess_set.get_child(1).value

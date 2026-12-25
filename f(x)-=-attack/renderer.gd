@@ -29,7 +29,18 @@ var points_per_frame := 4096
 
 
 func _ready() -> void:
-	pass
+	if User_Settings.render_precision == "Minimum":
+		generation_step = 0.1
+		generation_start = -25600*5/5000
+		generation_end = 25600*5/5000
+	elif User_Settings.render_precision == "Average":
+		generation_step = 0.05
+		generation_start = -256*5
+		generation_end = 256*5
+	elif User_Settings.render_precision == "Maximum":
+		generation_step = 0.0005
+		generation_start = -25600*5
+		generation_end = 25600*5
 
 
 func _process(delta: float) -> void:
@@ -37,10 +48,17 @@ func _process(delta: float) -> void:
 
 	if line_edit:
 		new_function = line_edit.text
-		
-		if not $"../Inf_mode_set/LimitedGu".button_pressed and new_function != current_function:
+		if get_node_or_null("../Inf_mode_set/LimitedGu"):
+			if not $"../Inf_mode_set/LimitedGu".button_pressed and new_function != current_function:
+				current_function = new_function
+				animated_draw(current_function)
+				await get_tree().create_timer(3).timeout
+				$"../EnemyManager".check_touch()
+		elif new_function != current_function:
 			current_function = new_function
 			animated_draw(current_function)
+			await get_tree().create_timer(3).timeout
+			$"../EnemyManager".check_touch()
 
 	if generation_active:
 		generate_points()

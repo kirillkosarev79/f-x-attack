@@ -9,9 +9,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if button_pressed:
-		for i in get_children():
-			i.visible = true
+		get_child(0).visible = true
+		get_child(1).visible = true
 			
 	else:
-		for i in get_children():
-			i.visible = false
+		get_child(0).visible = false
+		get_child(1).visible = false
+		

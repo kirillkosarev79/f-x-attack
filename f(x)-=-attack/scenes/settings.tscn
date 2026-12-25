@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhqx4xa7ec6xf"]
+
+[ext_resource type="Script" uid="uid://3kese6ynq6j8" path="res://scenes/settings.gd" id="1_r6d6q"]
+[ext_resource type="Script" uid="uid://bxd7fmdk7dtcm" path="res://render_set.gd" id="2_6wm04"]
+[ext_resource type="StyleBox" uid="uid://c7k5yxkng3cq0" path="res://button_style_normal.tres" id="2_f4mfi"]
+[ext_resource type="StyleBox" uid="uid://cw17nf7svdsxc" path="res://button_style_hover.tres" id="3_es4n0"]
+
+[sub_resource type="Gradient" id="Gradient_jwo76"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r6d6q")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1930.0
+offset_bottom = 1085.0
+
+[node name="Settings" type="Label" parent="."]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 68.0
+offset_right = 1176.0
+offset_bottom = 197.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 96
+text = "Settings"
+
+[node name="ApplyLeave" type="Button" parent="."]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 922.0
+offset_right = 1160.0
+offset_bottom = 1012.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("2_f4mfi")
+theme_override_styles/pressed = ExtResource("3_es4n0")
+theme_override_styles/hover = ExtResource("3_es4n0")
+text = "Apply & leave"
+
+[node name="Performance" type="Label" parent="."]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 223.0
+offset_right = 574.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Performance"
+
+[node name="Line2D" type="Line2D" parent="Performance"]
+position = Vector2(-78.41995, 0)
+scale = Vector2(1.2042186, 1)
+points = PackedVector2Array(391, 53, 1420, 53)
+width = 7.0
+default_color = Color(0, 0, 0, 1)
+gradient = SubResource("Gradient_jwo76")
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Render" type="Label" parent="Performance"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 139.0
+offset_right = 699.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Render precision 
+(affects CPU performance)"
+script = ExtResource("2_6wm04")
+
+[node name="VSlider" type="HSlider" parent="Performance/Render"]
+layout_mode = 0
+offset_left = 708.0
+offset_top = -40.0
+offset_right = 1213.0
+offset_bottom = 181.0
+min_value = 1.0
+max_value = 3.0
+value = 2.0
+
+[node name="Current_setting" type="Label" parent="Performance/Render"]
+layout_mode = 0
+offset_left = 1287.0
+offset_top = 16.0
+offset_right = 1413.0
+offset_bottom = 113.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="ApplyLeave" to="." method="_apply_leave"]

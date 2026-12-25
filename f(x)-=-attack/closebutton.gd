@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 	pass
 	
 func _pressed() -> void:
-	if get_node("../../UI"):
+	if get_node_or_null("../../UI"):
 		get_node("../../UI").visible = true
 	get_node("../").visible = false
 	

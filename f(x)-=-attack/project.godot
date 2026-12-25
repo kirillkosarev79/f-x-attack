@@ -15,6 +15,10 @@ run/main_scene="uid://dflyeg1ovnjco"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+User_Settings="*res://user_settings.gd"
+
 [display]
 
 window/size/viewport_width=1920

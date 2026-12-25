@@ -92,6 +92,7 @@ func start_pressed():
 		$'UI/Timer'.start($'Inf_mode_set/Time/Time'.value)
 	
 func finished():
+	
 	$Inf_Mode_end.const_completed = scores['const']
 	$Inf_Mode_end.linear_completed = scores['lin']
 	$Inf_Mode_end.quadratic_completed = scores['quad']

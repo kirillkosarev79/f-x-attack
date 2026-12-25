@@ -34,8 +34,8 @@ func is_touching_function() -> bool:
 	var step := 0.05
 
 
-	var y = Renderer.test_function(expression, MathProcessor.world_to_math(self.position.x))
-	if y == MathProcessor.world_to_math(self.position):
+	var y = Renderer.test_function(expression, MathProcessor.world_to_math(self.position).x)
+	if y == MathProcessor.world_to_math(self.position).y:
 		return true
 	
 	return false
